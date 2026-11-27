@@ -207,7 +207,9 @@ async def lifespan(app: FastAPI):
             db.close()
     import threading
     threading.Thread(target=_immigration_backfill, daemon=True).start()
-    yield
+    # Streamable HTTP sessions need the MCP session manager running for the app's lifetime
+    async with mcp_server.session_manager.run():
+        yield
     # Stop job worker cleanly on shutdown
     from app.services.job_worker import stop_background_worker
     stop_background_worker()
@@ -403,7 +405,10 @@ async def list_jobs(status: str = None, limit: int = 20):
     finally:
         db.close()
 
-# ── MCP Server (SSE transport) ────────────────────────────────────────────────
+# ── MCP Server ────────────────────────────────────────────────────────────────
+# Streamable HTTP (current spec) at /mcp; legacy SSE kept at /mcp/sse + /mcp/messages/
+# The exact /mcp route is registered before the /mcp mount so it answers without a slash redirect.
+app.router.routes.extend(mcp_server.streamable_http_app().routes)
 app.mount("/mcp", mcp_server.sse_app())
 
 # ── Health check ──────────────────────────────────────────────────────────────

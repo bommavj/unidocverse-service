@@ -8,7 +8,7 @@ HITL: when hitl_enabled=True (default), write/action tools that would
 modify data or trigger external comms create an approval_request instead
 of executing directly, and surface in the Agent Queue for human review.
 
-Transport: SSE at /mcp/sse  (mounted in main.py via mcp.sse_app())
+Transport: Streamable HTTP at /mcp (current spec); legacy SSE at /mcp/sse  (mounted in main.py)
 """
 import json
 import logging
