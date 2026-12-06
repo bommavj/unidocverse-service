@@ -402,6 +402,8 @@ _TYPE_WORDS = {
     "uscis_receipt": ["i-797", "i797", "receipt notice", "approval notice", "h-1b", "h1b", "h-4", "h4"],
     "passport": ["passport"], "mortgage_statement": ["mortgage"], "property_tax_bill": ["property tax"],
     "invoice": ["invoice"], "form_1040": ["1040", "tax return"], "schedule_k1": ["k-1", "k1"],
+    "schedule_c": ["schedule c"], "schedule_d": ["schedule d"], "schedule_e": ["schedule e"],
+    "form_ssa_1099": ["ssa-1099", "social security"], "form_1099_sa": ["1099-sa", "hsa"], "form_5498_sa": ["5498-sa", "hsa"],
     "form_1099_nec": ["1099-nec", "1099 nec", "1099"], "w9": ["w-9", "w9"],
 }
 

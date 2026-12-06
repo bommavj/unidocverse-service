@@ -1,0 +1,365 @@
+[
+ {
+  "file": "fw2_clean.pdf",
+  "form": "fw2",
+  "variant": "clean",
+  "status": "completed",
+  "type_want": "w2",
+  "type_got": null,
+  "type_ok": false,
+  "boxes_ok": 6,
+  "boxes": 6,
+  "rows": [
+   {
+    "box": "1",
+    "want": 96.58,
+    "got": [
+     96.58
+    ],
+    "ok": true
+   },
+   {
+    "box": "2",
+    "want": 884.52,
+    "got": [
+     884.52
+    ],
+    "ok": true
+   },
+   {
+    "box": "3",
+    "want": 516.24,
+    "got": [
+     516.24
+    ],
+    "ok": true
+   },
+   {
+    "box": "4",
+    "want": 131120.2,
+    "got": [
+     131120.2
+    ],
+    "ok": true
+   },
+   {
+    "box": "5",
+    "want": 381.94,
+    "got": [
+     381.94
+    ],
+    "ok": true
+   },
+   {
+    "box": "6",
+    "want": 552.28,
+    "got": [
+     552.28
+    ],
+    "ok": true
+   }
+  ],
+  "seconds": 509
+ },
+ {
+  "file": "fw2_scan.pdf",
+  "form": "fw2",
+  "variant": "scan",
+  "status": "completed",
+  "type_want": "w2",
+  "type_got": null,
+  "type_ok": false,
+  "boxes_ok": 4,
+  "boxes": 6,
+  "rows": [
+   {
+    "box": "1",
+    "want": 96.58,
+    "got": [
+     96.58
+    ],
+    "ok": true
+   },
+   {
+    "box": "2",
+    "want": 884.52,
+    "got": [
+     884.52
+    ],
+    "ok": true
+   },
+   {
+    "box": "3",
+    "want": 516.24,
+    "got": [
+     516.24
+    ],
+    "ok": true
+   },
+   {
+    "box": "4",
+    "want": 131120.2,
+    "got": [
+     131120.2
+    ],
+    "ok": true
+   },
+   {
+    "box": "5",
+    "want": 381.94,
+    "got": [
+     516.24
+    ],
+    "ok": false
+   },
+   {
+    "box": "6",
+    "want": 552.28,
+    "got": [
+     381.94
+    ],
+    "ok": false
+   }
+  ],
+  "seconds": 347
+ },
+ {
+  "file": "fw2_photo.pdf",
+  "form": "fw2",
+  "variant": "photo",
+  "status": "completed",
+  "type_want": "w2",
+  "type_got": null,
+  "type_ok": false,
+  "boxes_ok": 6,
+  "boxes": 6,
+  "rows": [
+   {
+    "box": "1",
+    "want": 96.58,
+    "got": [
+     96.58
+    ],
+    "ok": true
+   },
+   {
+    "box": "2",
+    "want": 884.52,
+    "got": [
+     884.52
+    ],
+    "ok": true
+   },
+   {
+    "box": "3",
+    "want": 516.24,
+    "got": [
+     516.24
+    ],
+    "ok": true
+   },
+   {
+    "box": "4",
+    "want": 131120.2,
+    "got": [
+     131120.2
+    ],
+    "ok": true
+   },
+   {
+    "box": "5",
+    "want": 381.94,
+    "got": [
+     381.94
+    ],
+    "ok": true
+   },
+   {
+    "box": "6",
+    "want": 552.28,
+    "got": [
+     552.28
+    ],
+    "ok": true
+   }
+  ],
+  "seconds": 0
+ },
+ {
+  "file": "f1099nec_clean.pdf",
+  "form": "f1099nec",
+  "variant": "clean",
+  "status": "completed",
+  "type_want": "form_1099_nec",
+  "type_got": null,
+  "type_ok": false,
+  "boxes_ok": 6,
+  "boxes": 6,
+  "rows": [
+   {
+    "box": "4",
+    "want": 155912.23,
+    "got": [
+     155912.23
+    ],
+    "ok": true
+   },
+   {
+    "box": "1c",
+    "want": 144373.54,
+    "got": [
+     144373.54
+    ],
+    "ok": true
+   },
+   {
+    "box": "3",
+    "want": 16776.49,
+    "got": [
+     16776.49
+    ],
+    "ok": true
+   },
+   {
+    "box": "1b",
+    "want": 23593.15,
+    "got": [
+     23593.15
+    ],
+    "ok": true
+   },
+   {
+    "box": "1a",
+    "want": 149114.93,
+    "got": [
+     149114.93
+    ],
+    "ok": true
+   },
+   {
+    "box": "1d",
+    "want": 14001.58,
+    "got": [
+     14001.58
+    ],
+    "ok": true
+   }
+  ],
+  "seconds": 151
+ },
+ {
+  "file": "f1099nec_scan.pdf",
+  "form": "f1099nec",
+  "variant": "scan",
+  "status": "completed",
+  "type_want": "form_1099_nec",
+  "type_got": null,
+  "type_ok": false,
+  "boxes_ok": 1,
+  "boxes": 6,
+  "rows": [
+   {
+    "box": "4",
+    "want": 155912.23,
+    "got": [
+     16776.49
+    ],
+    "ok": false
+   },
+   {
+    "box": "1c",
+    "want": 144373.54,
+    "got": [],
+    "ok": false
+   },
+   {
+    "box": "3",
+    "want": 16776.49,
+    "got": [],
+    "ok": false
+   },
+   {
+    "box": "1b",
+    "want": 23593.15,
+    "got": [],
+    "ok": false
+   },
+   {
+    "box": "1a",
+    "want": 149114.93,
+    "got": [
+     149114.93
+    ],
+    "ok": true
+   },
+   {
+    "box": "1d",
+    "want": 14001.58,
+    "got": [
+     23593.15,
+     144373.54
+    ],
+    "ok": false
+   }
+  ],
+  "seconds": 53
+ },
+ {
+  "file": "f1099nec_photo.pdf",
+  "form": "f1099nec",
+  "variant": "photo",
+  "status": "completed",
+  "type_want": "form_1099_nec",
+  "type_got": null,
+  "type_ok": false,
+  "boxes_ok": 3,
+  "boxes": 6,
+  "rows": [
+   {
+    "box": "4",
+    "want": 155912.23,
+    "got": [
+     16776.49
+    ],
+    "ok": false
+   },
+   {
+    "box": "1c",
+    "want": 144373.54,
+    "got": [
+     144373.54
+    ],
+    "ok": true
+   },
+   {
+    "box": "3",
+    "want": 16776.49,
+    "got": [],
+    "ok": false
+   },
+   {
+    "box": "1b",
+    "want": 23593.15,
+    "got": [
+     23593.15
+    ],
+    "ok": true
+   },
+   {
+    "box": "1a",
+    "want": 149114.93,
+    "got": [
+     149114.93
+    ],
+    "ok": true
+   },
+   {
+    "box": "1d",
+    "want": 14001.58,
+    "got": [],
+    "ok": false
+   }
+  ],
+  "seconds": 59
+ }
+]

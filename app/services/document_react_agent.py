@@ -755,7 +755,9 @@ def _apply_doc_type_overrides(plan: Dict, question: str) -> Dict:
     (resume, pay stub, contract…) force the correct doc_type_hint.
     Also injects the right search_queries for that doc type.
     """
-    q_lower = question.lower()
+    # Names are not document types: "Harbor Logistics" must not force a packing slip, nor
+    # "Folsom Dental" a dental record. Multi-word capitalised names are masked before matching.
+    q_lower = re.sub(r"\b[A-Z][\w&'.-]*(?:\s+[A-Z][\w&'.-]*)+", " ", question).lower()
     forced_type, method = None, None
     for trigger_words, doc_type in _DOC_TYPE_KEYWORD_OVERRIDES:
         if any_term(q_lower, trigger_words):
@@ -2050,8 +2052,8 @@ def _doctype_family(doc_type: str) -> List[str]:
     """A generic type covers the specific ones the classifier now stores (tax_form → form_1099_int, …),
     and siblings sharing a stem (mortgage_document ↔ mortgage_statement, pay_stub ↔ payroll)."""
     if doc_type == "tax_form":
-        from app.services.tax.irs_forms import FORM_DOC_TYPES
-        return ["tax_form"] + sorted({t for t in FORM_DOC_TYPES.values() if t != "w2"})
+        from app.services.tax.irs_forms import FORM_DOC_TYPES, SCHEDULE_DOC_TYPES
+        return ["tax_form"] + sorted({t for t in [*FORM_DOC_TYPES.values(), *SCHEDULE_DOC_TYPES.values()] if t != "w2"})
     stem = doc_type.split("_")[0]
     family = {doc_type} | {t for t in _known_doc_types() if t.split("_")[0] == stem}
     if stem in ("pay", "payroll", "paystub"):
@@ -2207,7 +2209,7 @@ def _filename_matches(question: str) -> List[str]:
         has_code = any(re.search(r"\d", w) for w in shared)
         if len(shared) >= 2 or has_code:
             hits.append((len(shared) + has_code, r.id))
-    return [i for _, i in sorted(hits, reverse=True)[:3]]
+    return [i for _, i in sorted(hits, reverse=True)[:6]]  # a comparison names several documents
 
 
 # Whole-document reading. Search picks the documents; the model then reads each
@@ -2219,6 +2221,33 @@ _FULL_DOC_BUDGET_CHARS = int(os.getenv("FULL_DOC_BUDGET_CHARS", "18000"))
 _FULL_DOC_MAX_DOCS     = 3
 
 
+_SUPERLATIVE_RE = re.compile(r"\b(highest|lowest|largest|smallest|most|least|biggest|first|last|earliest|latest|"
+                              r"cheapest|best|worst|which of (?:our|my|the))\b", re.I)
+
+
+def _group_doc_ids(plan: Dict, limit: int = 6) -> List[str]:
+    """Every document of the question's domain (all policies, all W-2s…). "Which policy has the
+    highest limit?" cannot be answered from the top search hits: each document must be read."""
+    group = _DOMAIN_GROUPS.get(plan.get("doc_type_hint") or "")
+    if not group or not _SUPERLATIVE_RE.search(plan.get("_question") or ""):
+        return []
+    try:
+        from sqlalchemy import text
+        from app.core.database import SessionLocal
+        from app.core.tenant import get_current_tenant_id
+        db = SessionLocal()
+        try:
+            return [r.id for r in db.execute(text(
+                "SELECT id::text AS id FROM documents WHERE tenant_id = :t AND status = 'completed' "
+                "AND doc_type = ANY(:types) ORDER BY created_at DESC LIMIT :n"),
+                {"t": get_current_tenant_id(), "types": _domain_doc_types(group), "n": limit})]
+        finally:
+            db.close()
+    except Exception as e:
+        logger.warning(f"Domain document lookup skipped: {e}")
+        return []
+
+
 def _expand_to_full_documents(results: List[Dict], plan: Dict) -> List[Dict]:
     if not results:
         return results
@@ -2227,6 +2256,11 @@ def _expand_to_full_documents(results: List[Dict], plan: Dict) -> List[Dict]:
         did = str(r.get("doc_id") or "")
         if did and did not in ranked_ids:
             ranked_ids.append(did)
+    group_ids = _group_doc_ids(plan)
+    if group_ids:
+        # Domain documents first so a superlative compares all of them, then the rest
+        ranked_ids = list(dict.fromkeys(group_ids + ranked_ids))
+        plan["intent"] = "compare"
     if not ranked_ids:
         return results
 
@@ -2253,18 +2287,19 @@ def _expand_to_full_documents(results: List[Dict], plan: Dict) -> List[Dict]:
         body = (doc.raw_text or "").strip() if doc else ""
         if not body or len(body) > _FULL_DOC_BUDGET_CHARS - used:
             continue                     # too big for the budget: keep its passages instead
-        best = max(float(r.get("similarity") or 0) for r in results if str(r.get("doc_id")) == did)
+        best = max((float(r.get("similarity") or 0) for r in results if str(r.get("doc_id")) == did), default=0.5)
         full.append({"doc_id": did, "filename": doc.filename, "doc_type": doc.doc_type,
                      "text": body, "similarity": best, "chunk_index": -1, "full_document": True})
         used += len(body)
-        if len(full) >= _FULL_DOC_MAX_DOCS:
+        # A comparison needs every compared document whole; the character budget still applies
+        if len(full) >= (6 if plan.get("intent") == "compare" else _FULL_DOC_MAX_DOCS):
             break
     if not full:
         return results
 
     kept = {f["doc_id"] for f in full}
     named = set(plan.get("_named_docs") or [])
-    if named & kept:
+    if named & kept and not group_ids:   # a superlative compares every domain document
         # The question named this document and it's read whole: other documents'
         # passages only distract (a 290k-char tax guide buried the actual tax bill).
         full = [f for f in full if f["doc_id"] in named] + [f for f in full if f["doc_id"] not in named]
@@ -2894,10 +2929,17 @@ def _synthesize(question: str, plan: Dict, steps: List[Dict], page: int = 0) -> 
     sources: set = set()
     all_similarities: List[float] = []
 
+    # Each sub-query returns the same passages again; repeats would fill the context budget and
+    # push out the documents only a later sub-query found (one per company in a comparison).
+    seen_passages: set = set()
     for item in raw_chunks:
         fn, txt, sim = item["fn"], item["txt"], item["sim"]
         if fn and fn not in admitted_docs:
             continue
+        key = (fn, txt.strip()[:300])
+        if key in seen_passages:
+            continue
+        seen_passages.add(key)
         clean_txt = _unbracket_redactions(_CITATION_NOISE_RE.sub('', txt))
         # Whole documents were budgeted by _expand_to_full_documents; passages cap at 5k
         if not item.get("full"):

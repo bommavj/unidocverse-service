@@ -413,18 +413,20 @@ def _normalize_commission_row(row: dict) -> Optional[dict]:
         if not v_str or v_str.lower() in ("none", "null", "n/a", ""):
             continue
 
-        if any(x in k_lower for x in ["policy", "pol #", "policy number", "pol no"]):
+        # Most specific first: "Policy Premium" is a premium, "Commission Rate" a rate,
+        # "Commission Amount" an amount; only then is a "Policy …" column the policy number.
+        if "premium" in k_lower:
+            item["premium_amount"] = _parse_amount(v_str)
+        elif "rate" in k_lower or "%" in k_lower:
+            item["commission_rate"] = _parse_amount(v_str)
+        elif any(x in k_lower for x in ["commission", "earned", "comm amount", "amount"]):
+            item["commission_amount"] = _parse_amount(v_str)
+        elif any(x in k_lower for x in ["policy", "pol #", "pol no"]):
             item["policy_number"] = v_str
         elif any(x in k_lower for x in ["insured", "name", "client"]):
             item["insured_name"] = v_str
         elif any(x in k_lower for x in ["line", "lob", "business"]):
             item["line_of_business"] = v_str
-        elif any(x in k_lower for x in ["written premium", "premium"]):
-            item["premium_amount"] = _parse_amount(v_str)
-        elif any(x in k_lower for x in ["rate", "comm rate", "commission %"]):
-            item["commission_rate"] = _parse_amount(v_str)
-        elif any(x in k_lower for x in ["commission", "earned", "comm amount"]):
-            item["commission_amount"] = _parse_amount(v_str)
 
     # Must have at least policy number or commission amount
     if item.get("policy_number") or item.get("commission_amount"):

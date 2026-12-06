@@ -137,7 +137,10 @@ class AMSWorkflowService:
                 return {"skipped": True, "reason": f"no route for '{doc_type}'"}
 
             analysis = _get_analysis(state)
-            fields   = analysis.get("fields") or {}
+            fields   = dict(analysis.get("fields") or {})
+            for k, v in _dec_fields(state.get("raw_text") or "").items():
+                if not fields.get(k):
+                    fields[k] = v
 
             logger.info(f"🔗 [AMS] doc={doc_id[:8]}… type={doc_type} → {route}")
 
@@ -470,7 +473,34 @@ class _BaseWorkflow:
 
 class PolicyWorkflow(_BaseWorkflow):
 
-    def run(self, doc_id, doc_type, fields, analysis) -> Dict:
+    def _request_client_approval(self, doc_id, doc_type, named_insured, fields, analysis) -> Dict:
+        from app.api.approvals_router import create_request
+        from app.core.tenant import DEFAULT_TENANT_ID, get_current_tenant_id
+        title = f"Create client {named_insured}"
+        pending = self.db.execute(text(
+            "SELECT id, action FROM approval_requests WHERE status = 'pending' AND title = :t"), {"t": title}).fetchone()
+        if pending:   # another document for the same business joins the waiting request
+            act = pending.action or {}
+            if doc_id not in act.get("doc_ids", []):
+                act["doc_ids"] = act.get("doc_ids", []) + [doc_id]
+                self.db.execute(text("UPDATE approval_requests SET action = CAST(:a AS jsonb) WHERE id = :id"),
+                                {"a": json.dumps(act), "id": pending.id})
+                self.db.commit()
+            return {"action": "queued_for_approval", "approval_id": str(pending.id)}
+        policy = ", ".join(x for x in (_c(fields.get("policy_number")), _c(fields.get("carrier_name")),
+                                       f"${_f(fields.get('total_premium')):,.0f}/yr" if _f(fields.get("total_premium")) else "") if x)
+        aid = create_request(
+            self.db, str(get_current_tenant_id() or DEFAULT_TENANT_ID), doc_id, title=title,
+            description=f"A new policy names {named_insured}, who is not a client yet ({policy}). "
+                        "Approve to create the client, add the policy and link the document.",
+            approvers=[], requested_by="document_ai", source="document_ai",
+            action={"type": "create_insurance_client", "named_insured": named_insured, "doc_ids": [doc_id],
+                    "doc_type": doc_type, "fields": {k: str(v) for k, v in fields.items() if v not in (None, "")},
+                    "carrier": _c(analysis.get("carrier_display") or analysis.get("carrier"))})
+        logger.info(f"🕓 [AMS] '{named_insured}' is new — waiting for approval {aid[:8]}")
+        return {"action": "approval_requested", "approval_id": aid}
+
+    def run(self, doc_id, doc_type, fields, analysis, allow_create: bool = False) -> Dict:
         named_insured  = _c(fields.get("named_insured"))
         policy_number  = _c(fields.get("policy_number"))
         carrier_name   = _c(
@@ -492,10 +522,16 @@ class PolicyWorkflow(_BaseWorkflow):
         if not named_insured and not policy_number:
             return {"skipped": True, "reason": "no name or policy number"}
 
-        # Step 1: Client
-        client_id = self.find_or_create_client(
-            named_insured, state_code, address, email, phone, policy_type
-        )
+        # Step 1: Client. An existing client is linked; a new one is only created once a person
+        # approves it (the approval replays this workflow with allow_create=True).
+        if allow_create:
+            client_id = self.find_or_create_client(
+                named_insured, state_code, address, email, phone, policy_type
+            )
+        else:
+            client_id = self.find_client(named_insured)
+            if not client_id and named_insured:
+                return self._request_client_approval(doc_id, doc_type, named_insured, fields, analysis)
         if not client_id:
             return {"skipped": True, "reason": "could not resolve client"}
 
@@ -766,6 +802,33 @@ def _get_doc_type(document: Any, state: Dict) -> str:
     ).lower()
 
 
+_DEC_LABELS = {
+    "named_insured":   r"named insured",
+    "carrier_name":    r"insurer|insurance company|carrier",
+    "policy_number":   r"policy (?:number|no\.?|#)",
+    "total_premium":   r"total (?:annual )?premium",
+}
+
+
+def _dec_fields(text: str) -> Dict[str, str]:
+    """Label/value pairs as a declarations page prints them, in a table or on one line
+    ("Named Insured | Bayline Cafe LLC", "Policy Period 01/10/2027 to 01/10/2028")."""
+    out: Dict[str, str] = {}
+    flat = re.sub(r"[|*]+", " ", text or "")
+    for key, label in _DEC_LABELS.items():
+        m = re.search(rf"(?im)^\s*(?:{label})\s*[:\-]?\s+(.+?)\s*$", flat)
+        if m:
+            out[key] = re.sub(r"\s*\((?:fictional|sample)\)", "", m.group(1)).strip()
+    m = re.search(r"(?i)policy period\s*[:\-]?\s*(\d{1,2}/\d{1,2}/\d{2,4})\s*(?:to|-|–)\s*(\d{1,2}/\d{1,2}/\d{2,4})", flat)
+    if m:
+        out["effective_date"], out["expiration_date"] = m.group(1), m.group(2)
+    if out.get("total_premium"):
+        out["total_premium"] = out["total_premium"].replace("$", "").replace(",", "").split()[0]
+    if re.search(r"(?i)commercial property|building limit|business personal property", flat):
+        out.setdefault("policy_type", "commercial property")
+    return out
+
+
 def _get_analysis(state: Dict) -> Dict:
     return (
         state.get("analysis_result") or
@@ -773,6 +836,16 @@ def _get_analysis(state: Dict) -> Dict:
         state.get("specialist_result") or
         {}
     )
+
+
+_SUFFIXES = {"llc": "LLC", "llp": "LLP", "lp": "LP", "inc": "Inc.", "inc.": "Inc.", "pc": "PC", "pllc": "PLLC",
+             "corp": "Corp.", "corp.": "Corp.", "co": "Co.", "co.": "Co.", "ltd": "Ltd.", "ltd.": "Ltd."}
+
+
+def _business_title(name: str) -> str:
+    """Title case, keeping legal suffixes as written in law: LLC, PC, Inc."""
+    return " ".join(_SUFFIXES.get(w.lower().rstrip(","), w if w.isupper() and len(w) <= 4 else w.title())
+                    for w in name.split())
 
 
 def _parse_name(named_insured: str) -> Tuple[str, str, str]:
@@ -786,7 +859,7 @@ def _parse_name(named_insured: str) -> Tuple[str, str, str]:
            "GROUP","ASSOCIATES","SOLUTIONS","PARTNERS","CONSULTING","CONSTRUCTION",
            "HOLDINGS","PROPERTIES","MANAGEMENT","SYSTEMS","TECHNOLOGIES","INDUSTRIES"]
     if any(b in name.upper() for b in BIZ):
-        return "", "", name.title()
+        return "", "", _business_title(name)
 
     if "," in name:
         parts = [p.strip() for p in name.split(",", 1)]

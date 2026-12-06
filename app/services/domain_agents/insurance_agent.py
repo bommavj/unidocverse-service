@@ -46,10 +46,10 @@ class InsuranceAgent(BaseDomainAgent):
         try:
             rows = db.execute(text("""
                 SELECT
-                    COUNT(*) FILTER (WHERE status = 'active')                          AS active_count,
-                    COUNT(*) FILTER (WHERE status IN ('lapsed','cancelled','expired'))  AS lapsed_count,
+                    COUNT(*) FILTER (WHERE status = 'active' AND NOT (status IN ('lapsed','cancelled','expired') OR (expiry_date < CURRENT_DATE AND status NOT IN ('renewed','replaced')))) AS active_count,
+                    COUNT(*) FILTER (WHERE (status IN ('lapsed','cancelled','expired') OR (expiry_date < CURRENT_DATE AND status NOT IN ('renewed','replaced')))) AS lapsed_count,
                     COUNT(*)                                                             AS total_count,
-                    SUM(CASE WHEN status = 'active' THEN
+                    SUM(CASE WHEN status = 'active' AND NOT (status IN ('lapsed','cancelled','expired') OR (expiry_date < CURRENT_DATE AND status NOT IN ('renewed','replaced'))) THEN
                         premium_amount * CASE premium_freq
                             WHEN 'annual'      THEN 1
                             WHEN 'semi_annual' THEN 2
@@ -57,7 +57,7 @@ class InsuranceAgent(BaseDomainAgent):
                             WHEN 'monthly'     THEN 12
                             ELSE 1 END
                     ELSE 0 END)                                                         AS active_premium,
-                    SUM(CASE WHEN status IN ('lapsed','cancelled','expired') THEN
+                    SUM(CASE WHEN (status IN ('lapsed','cancelled','expired') OR (expiry_date < CURRENT_DATE AND status NOT IN ('renewed','replaced'))) THEN
                         premium_amount * CASE premium_freq
                             WHEN 'annual'      THEN 1
                             WHEN 'semi_annual' THEN 2
@@ -96,6 +96,7 @@ class InsuranceAgent(BaseDomainAgent):
                 FROM (SELECT * FROM policies WHERE tenant_id::text = :tenant_id) p
                 JOIN (SELECT * FROM clients WHERE tenant_id::text = :tenant_id) c ON c.id = p.client_id
                 WHERE p.status IN ('lapsed','cancelled','expired')
+                   OR (p.expiry_date < CURRENT_DATE AND p.status NOT IN ('renewed','replaced'))
                 ORDER BY p.expiry_date DESC
             """), self.tp).fetchall()
             data["lapsed"] = [{
@@ -201,7 +202,7 @@ class InsuranceAgent(BaseDomainAgent):
                     q.created_at::date                    AS created_date,
                     CURRENT_DATE - q.created_at::date     AS age_days
                 FROM (SELECT * FROM quotes WHERE tenant_id::text = :tenant_id) q
-                LEFT JOIN (SELECT * FROM clients WHERE tenant_id::text = :tenant_id) c ON c.id = q.client_id
+                LEFT JOIN (SELECT * FROM clients WHERE tenant_id::text = :tenant_id) c ON c.id::text = q.client_id
                 WHERE q.stage NOT IN ('bound','lost','declined')
                 ORDER BY q.created_at DESC
             """), self.tp).fetchall()

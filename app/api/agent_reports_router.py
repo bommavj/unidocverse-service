@@ -118,10 +118,14 @@ async def run_now(
         if not due:
             return {"message": "No enabled agents to run", "triggered": 0}
 
-        # Fire and forget — don't block the HTTP response
+        # Fire and forget — don't block the HTTP response. The reports are for the organisation
+        # that asked; without passing it the background run fell back to the default tenant.
+        from app.core.tenant import get_current_tenant_id
+        tid = get_current_tenant_id()
+
         async def _fire():
             await asyncio.gather(*[
-                _run_single_agent(sid, atype, tname)
+                _run_single_agent(sid, atype, tname, tid)
                 for sid, atype, tname in due
             ])
 

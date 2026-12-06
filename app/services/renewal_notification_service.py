@@ -93,6 +93,22 @@ class RenewalEmailSender:
         msg.attach(MIMEText(html_body, "html"))
         return msg
 
+    def _connect(self) -> smtplib.SMTP:
+        """465 is implicit TLS (Gmail); 587 and others upgrade with STARTTLS (Outlook / Microsoft 365).
+        Log in only when the server offers authentication."""
+        if self.smtp_port == 465:
+            server = smtplib.SMTP_SSL(self.smtp_host, self.smtp_port, timeout=30)
+            server.ehlo()
+        else:
+            server = smtplib.SMTP(self.smtp_host, self.smtp_port, timeout=30)
+            server.ehlo()
+            if server.has_extn("starttls"):
+                server.starttls()
+                server.ehlo()
+        if server.has_extn("auth") and self.username and self.password:
+            server.login(self.username, self.password)
+        return server
+
     def send(self, to_email: str, subject: str, html_body: str) -> bool:
         """
         Send a single email.
@@ -100,10 +116,7 @@ class RenewalEmailSender:
         """
         try:
             msg = self._build_msg(to_email, subject, html_body)
-            with smtplib.SMTP_SSL(self.smtp_host, self.smtp_port) as server:
-                #server.connect(self.smtp_host, self.smtp_port)
-                server.ehlo()
-                server.login(self.username, self.password)
+            with self._connect() as server:
                 server.sendmail(self.username, [to_email], msg.as_string())
             logger.info(f"✅ Email sent to {to_email}")
             return True
@@ -130,9 +143,7 @@ class RenewalEmailSender:
             return results
 
         try:
-            with smtplib.SMTP_SSL(self.smtp_host, self.smtp_port) as server:
-                server.ehlo()
-                server.login(self.username, self.password)
+            with self._connect() as server:
 
                 for m in messages:
                     try:

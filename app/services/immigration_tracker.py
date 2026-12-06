@@ -82,15 +82,29 @@ def _company(name: str) -> str:
 
 def parse_uscis(text: str) -> Dict:
     t = text or ""
-    cls = re.search(r"\bClass:?\s*([A-Z]{1,2}-?\d[A-Z]?)\b", t)
+    cls = re.search(r"\bClass(?: of Admission)?:?\s*\n*\s*([A-Z]{1,2}-?\d[A-Z]?)\b", t)
     visa_class = None
     if cls:
         c = cls.group(1).upper().replace("-", "")
         visa_class = re.sub(r"^([A-Z]+)(\d)", r"\1-\2", c)          # H1B → H-1B, H4 → H-4
-    pet = re.search(r"Valid from\s+(\d{1,2}/\d{1,2}/\d{4})\s+to\s+(\d{1,2}/\d{1,2}/\d{4})", t, re.I)
-    i94 = re.search(r"VALID FROM\s+\d{1,2}/\d{1,2}/\d{4}\s+UNTIL\s+(\d{1,2}/\d{1,2}/\d{4})", t)
+    pet = re.search(r"Valid from:?\s+(\d{1,2}/\d{1,2}/\d{4})\s+(?:valid\s+)?(?:to|through|until):?\s+(\d{1,2}/\d{1,2}/\d{4})", t, re.I)
+    i94 = (re.search(r"VALID FROM\s+\d{1,2}/\d{1,2}/\d{4}\s+UNTIL\s+(\d{1,2}/\d{1,2}/\d{4})", t)
+           or re.search(r"Admit Until Date:?\s*\n*\s*(\d{1,2}/\d{1,2}/\d{4})", t, re.I))
+    if not pet:   # green card: "Card Expires: 06/01/2029"
+        gce = re.search(r"Card Expires:?\s*(\d{1,2}/\d{1,2}/\d{4})", t, re.I)
+        pet = gce and re.match(r"(.*) (.*)", f"{gce.group(1)} {gce.group(1)}")
     bene = re.search(r"Beneficiary\s+(?:\[[^\]]*\]\s*)?([A-Z][A-Z'\-]+,\s*[A-Z][A-Z'\- ]+?)\s*(?:\||\n|$)", t)
+    if not bene:   # "Beneficiary Arjun Mehta (fictional) Class H-1B" — name in mixed case on one line
+        bene = re.search(r"Beneficiary:?\s+((?:(?!Class\b|Valid\b|Received\b|Notice\b|Petitioner\b|Case\b)"
+                         r"[A-Z][a-z'\-]+\s*){2,4})", t)
+    if not bene:   # I-94: "Name" with the value on the next line
+        bene = re.search(r"(?:^|\n)Name\s*\n+\s*([A-Z][a-z'\-]+(?:\s+[A-Z][a-z'\-]+){1,3})", t)
+    if not bene:   # green card: "Surname: RAMIREZ Given Name: DANIEL"
+        gc = re.search(r"Surname:?\s*([A-Z][A-Za-z'\-]+)\s+Given Names?:?\s*([A-Z][A-Za-z'\-]+)", t)
+        bene = gc and re.match(r"(.+)", f"{gc.group(2).title()} {gc.group(1).title()}")
     petitioner = re.search(r"Petitioner:?\s+([A-Z][A-Z0-9&.,' ]{3,60}?)\s*(?:\||\n|$)", t)
+    if not petitioner:
+        petitioner = re.search(r"Petitioner:?\s+([A-Z][\w&.,' ]{2,60}?)\s*(?:\(|Beneficiary|\||\n|$)", t)
     receipt = re.search(r"Receipt Number\s+(" + _RECEIPT_PREFIX + r"\d{10}|10E\d{10})", t)
     case = re.search(r"Case Type\s+[I1l]-?(\d{3})", t)
     notice = re.search(r"Notice Type:\s*([A-Za-z ]+?Notice)", t)
@@ -120,6 +134,11 @@ def parse_passport(text: str) -> Dict:
         parts = [p.replace("<", " ").strip() for p in mrz1.group(2).split("<<") if p.strip("<")]
         if parts:
             name = " ".join(w.capitalize() for w in (" ".join(parts[1:]) + " " + parts[0]).split())
+    if not exp:
+        hdr = re.search(r"Date of Expiry", t, re.I)
+        dates = re.findall(r"\b(\d{1,2}/\d{1,2}/\d{4})\b", t[hdr.end():] if hdr else "")
+        if len(dates) >= 3:              # birth, issue, expiry in the order the header lists them
+            exp = _passport_date(dates[2])
     if not exp and mrz2:
         yy, mm, dd = int(mrz2.group(4)), int(mrz2.group(5)), int(mrz2.group(6))
         try:
@@ -164,6 +183,12 @@ def parse_visa(text: str) -> Dict:
             "document_number": None}
 
 
+def _name_from_filename(fn: str) -> Optional[str]:
+    """'Passport - Arjun Mehta.pdf' → 'Arjun Mehta' (a trailing visa class such as 'H-1B' is dropped)."""
+    m = re.search(r"\s-\s(.+?)(?:\s+[A-Z]{1,2}-?\d[A-Z]?)?\.\w+$", fn or "")
+    return m.group(1).strip() if m and re.fullmatch(r"[A-Z][a-z'\-]+(?:\s+[A-Z][a-z'\-]+){1,3}", m.group(1).strip()) else None
+
+
 def from_documents(rows: List, today: Optional[date] = None) -> List[Dict]:
     """rows: documents (id, filename, doc_type, raw_text, created_at) → tracker records, newest upload wins per duplicate."""
     today = today or date.today()
@@ -190,7 +215,7 @@ def from_documents(rows: List, today: Optional[date] = None) -> List[Dict]:
         out.append({
             "id": f"doc:{r.id}", "client_id": None, "linked_document_id": str(r.id), "source_file": r.filename,
             "doc_type": dtype, **{k: (v.isoformat() if isinstance(v, date) else v) for k, v in p.items()},
-            "beneficiary_name": p["beneficiary_name"] or None,
+            "beneficiary_name": p["beneficiary_name"] or _name_from_filename(r.filename) or None,
             "issuing_authority": "USCIS" if "passport" not in dtype else None,
             "issue_date": None, "priority_date": None, "status": "active",
             "urgency": u, "urgency_label": _URGENCY_LABEL[u], "urgency_badge": u, "days_to_expiry": days,

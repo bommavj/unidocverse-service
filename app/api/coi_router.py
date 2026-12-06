@@ -59,7 +59,7 @@ def create_coi_request(req: COIRequest, db: Session = Depends(get_db)):
              holder_email, purpose, policy_ids, additional_insured, status)
         VALUES
             (:id, :client_id, :req_by, :holder, :address,
-             :email, :purpose, :pol_ids, :additional, 'generating')
+             :email, :purpose, CAST(:pol_ids AS uuid[]), :additional, 'generating')
     """), {
         "id": req_id, "client_id": req.client_id,
         "req_by": req.requested_by, "holder": req.holder_name,
@@ -115,13 +115,15 @@ def create_coi_request(req: COIRequest, db: Session = Depends(get_db)):
 
     # Save certificate
     cert_id = str(uuid.uuid4())
-    valid_until = date.today() + timedelta(days=365)
+    # A certificate is only as good as the earliest policy it lists
+    expiries = [p.expiry_date for p in policies if p.expiry_date]
+    valid_until = min([date.today() + timedelta(days=365), *expiries])
 
     db.execute(text("""
         INSERT INTO coi_certificates
             (id, request_id, client_id, certificate_data, valid_until, issued_by)
         VALUES
-            (:id, :req_id, :client_id, :data::jsonb, :valid_until, :issued_by)
+            (:id, :req_id, :client_id, CAST(:data AS jsonb), :valid_until, :issued_by)
     """), {
         "id": cert_id, "req_id": req_id, "client_id": req.client_id,
         "data": __import__('json').dumps(certificate_data),

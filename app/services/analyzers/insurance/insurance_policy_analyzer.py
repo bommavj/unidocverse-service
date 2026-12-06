@@ -20,6 +20,11 @@ class InsurancePolicyAnalyzer(BaseAnalyzer):
         logger.info(f"🛡️ Insurance Policy analysis: {file_path}")
 
         policy = self._extract_policy(file_path, text, metadata)
+        if not policy.get("coverage_items") and text:
+            # Declarations pages print limits as "Each Occurrence Limit $1,000,000"
+            from app.parsers.extractors.insurance_policy_intelligence import _DEC_LIMIT
+            policy["coverage_items"] = [{"type": label.strip(), "limit": float(amount.replace(",", ""))}
+                                        for label, amount in _DEC_LIMIT.findall(text)]
         metrics = self._coverage_metrics(policy)
         risk_metrics = self._risk_metrics(policy, metrics)
         insights = self._generate_insights(policy, metrics, risk_metrics)
@@ -49,7 +54,7 @@ class InsurancePolicyAnalyzer(BaseAnalyzer):
 
         # 🔍 Intelligence layer
         try:
-            intel = InsurancePolicyIntelligence().analyze(result)
+            intel = InsurancePolicyIntelligence().analyze({**result, "raw_text": text})
             result["risk_intelligence"] = intel.to_dict()
             result["risk_intelligence_kv"] = intel.to_kv_list()
             result["has_advanced_analytics"] = True

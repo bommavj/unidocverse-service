@@ -2551,7 +2551,11 @@ def finalize_node(state: DocumentState) -> Dict[str, Any]:
         if not validate_json_serializable(complete_metadata):
             raise Exception("Metadata is not JSON serializable")
 
-        doc.raw_text = sanitize_text(raw_text)
+        # Page-accurate ingest already stored page-marked text (with the form fields read from
+        # the page image); enrichment finishes later and must not replace it.
+        if not db.execute(text("SELECT 1 FROM document_pages WHERE document_id = :id LIMIT 1"),
+                          {"id": str(doc.id)}).fetchone():
+            doc.raw_text = sanitize_text(raw_text)
         doc.summary = sanitize_text(summary)
         doc.doc_type = doc_type
         doc.status = "completed"

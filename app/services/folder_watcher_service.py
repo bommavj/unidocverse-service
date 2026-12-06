@@ -22,7 +22,7 @@ import requests
 from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
 
-from app.core.config import Settings
+from app.core.config import settings
 
 logger = logging.getLogger(__name__)
 
@@ -61,7 +61,7 @@ class _IngestHandler(FileSystemEventHandler):
 
     def _enqueue(self, path: str):
         p = Path(path)
-        if p.suffix.lower() not in Settings.ALLOWED_EXTENSIONS:
+        if p.suffix.lower() not in settings.ALLOWED_EXTENSIONS:
             return
         # Don't watch processed/ or reports/ subdirs
         if "processed" in p.parts or "reports" in p.parts:
@@ -82,6 +82,8 @@ class FolderWatcher:
         self.folder_id    = config["id"]
         self.watch_path   = Path(config["path"])
         self.api_url      = api_url.rstrip("/")
+        # Uploads go through the authenticated API as the user who added the folder
+        self.owner        = config.get("owner")
         self.on_event     = on_event   # async callback for SSE
         self.batch_size   = config.get("batch_size")
         self.max_workers  = config.get("max_workers", 3)
@@ -155,7 +157,7 @@ class FolderWatcher:
         for p in self.watch_path.rglob("*"):
             if not p.is_file():
                 continue
-            if p.suffix.lower() not in Settings.ALLOWED_EXTENSIONS:
+            if p.suffix.lower() not in settings.ALLOWED_EXTENSIONS:
                 continue
             if "processed" in p.parts or "reports" in p.parts:
                 continue
@@ -276,6 +278,18 @@ class FolderWatcher:
         self._emit("batch_complete", report)
         logger.info(f"✅ Batch {batch_id} — {succeeded} ok, {failed} failed")
 
+    @property
+    def headers(self) -> dict:
+        """A short-lived token for the folder's owner, minted per upload: the signing key changes
+        when the app restarts, so a stored token would stop working."""
+        if not self.owner:
+            return {}
+        from datetime import timedelta
+        from app.api.auth_router import _create_token
+        o = self.owner
+        return {"Authorization": "Bearer " + _create_token(o["id"], o["username"], o["role"],
+                                                           timedelta(hours=1), o["tenant_id"])}
+
     def _upload_batch_api(self, batch: List[dict]) -> List[dict]:
         """Upload entire batch in one call to /api/upload/batch."""
         for attempt in range(1, MAX_RETRIES + 1):
@@ -291,6 +305,7 @@ class FolderWatcher:
                 resp = requests.post(
                     f"{self.api_url}/api/upload/batch",
                     files=files,
+                    headers=self.headers,
                     timeout=300,
                 )
                 for fh in handles:
@@ -298,12 +313,22 @@ class FolderWatcher:
 
                 resp.raise_for_status()
                 data = resp.json()
+                # /api/upload/batch queues a job; wait for it to finish to get per-file results
+                poll_url = data.get("poll_url")
+                if poll_url and "results" not in data:
+                    deadline = time.time() + 600
+                    while data.get("status") not in ("done", "failed") and time.time() < deadline:
+                        time.sleep(2)
+                        data = requests.get(f"{self.api_url}{poll_url}",
+                                            headers=self.headers, timeout=30).json()
                 results = data.get("results", [])
                 records = []
                 for i, f in enumerate(batch):
                     p = Path(f["path"])
                     r = results[i] if i < len(results) else {}
                     status = r.get("status", "failed")
+                    if status in ("ok", "uploaded", "processed", "completed", "duplicate"):
+                        status = "success"
                     records.append({
                         "path": f["path"],
                         "filename": p.name,
@@ -336,6 +361,7 @@ class FolderWatcher:
                     resp = requests.post(
                         f"{self.api_url}/api/documents/upload",
                         files={"file": (p.name, fh, _mime(p))},
+                        headers=self.headers,
                         timeout=120,
                     )
                 resp.raise_for_status()
@@ -347,6 +373,7 @@ class FolderWatcher:
                 # Trigger processing
                 proc = requests.post(
                     f"{self.api_url}/api/documents/{doc_id}/process",
+                    headers=self.headers,
                     timeout=300,
                 )
                 if proc.status_code not in (200, 201, 202, 409):
@@ -456,7 +483,8 @@ class FolderWatcherService:
     # ── folder management ─────────────────────────────────────────────────────
 
     def add_folder(self, folder_id: str, path: str, source_type: str = "local",
-                   batch_size=None, max_workers: int = 3, label: str = "") -> dict:
+                   batch_size=None, max_workers: int = 3, label: str = "",
+                   owner: Optional[dict] = None) -> dict:
         config = {
             "id":           folder_id,
             "path":         path,
@@ -470,6 +498,7 @@ class FolderWatcherService:
             "files_pending":   0,
             "last_batch_at":   None,
             "last_error":      None,
+            "owner":           owner,
         }
         self._configs[folder_id] = config
         self._save_config()
@@ -503,6 +532,17 @@ class FolderWatcherService:
         return self._configs.get(folder_id)
 
     # ── watcher lifecycle ─────────────────────────────────────────────────────
+
+    async def resume_all(self):
+        """On app start, go back to watching every saved folder that was not paused."""
+        for fid, cfg in list(self._configs.items()):
+            if cfg.get("status") == WatcherStatus.PAUSED or not cfg.get("owner"):
+                continue
+            try:
+                await self.start_watcher(fid)
+                logger.info(f"👁  Resumed watching {cfg.get('path')}")
+            except Exception as e:
+                logger.warning(f"Could not resume watch folder {cfg.get('path')}: {e}")
 
     async def start_watcher(self, folder_id: str):
         from app.api.watch_folders import broadcast_folder_event

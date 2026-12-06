@@ -57,7 +57,7 @@ class OperationsAgent(BaseDomainAgent):
 
         # ── 2. Approval queue ────────────────────────────────────────────────
         try:
-            rows = db.execute(text("""
+            rows = db.execute(text(r"""
                 SELECT title, priority, status, due_date,
                        CURRENT_DATE - created_at::date AS age_days
                 FROM approval_requests
@@ -77,13 +77,13 @@ class OperationsAgent(BaseDomainAgent):
 
         # ── 3. Overdue approvals ──────────────────────────────────────────────
         try:
-            rows = db.execute(text("""
+            rows = db.execute(text(r"""
                 SELECT title, priority,
-                       due_date, CURRENT_DATE - due_date AS days_overdue
+                       due_date, CURRENT_DATE - (CASE WHEN due_date ~ '^\d{4}-\d{2}-\d{2}' THEN LEFT(due_date, 10)::date END) AS days_overdue
                 FROM approval_requests
                 WHERE status = 'pending' AND tenant_id = :tid
                   AND due_date IS NOT NULL
-                  AND due_date < CURRENT_DATE
+                  AND (CASE WHEN due_date ~ '^\d{4}-\d{2}-\d{2}' THEN LEFT(due_date, 10)::date END) < CURRENT_DATE
                 ORDER BY days_overdue DESC
             """), {**self.tp, "tid": _approvals_tenant()}).fetchall()
             data["overdue_approvals"] = [{

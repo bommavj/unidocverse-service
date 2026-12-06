@@ -98,7 +98,7 @@ async def update_agency_settings(
         db.execute(text("""
             INSERT INTO settings (key, value, updated_at)
             VALUES (:key, :value, NOW())
-            ON CONFLICT (key) DO UPDATE
+            ON CONFLICT (tenant_id, key) DO UPDATE
             SET value = :value, updated_at = NOW()
         """), {"key": key, "value": value})
 

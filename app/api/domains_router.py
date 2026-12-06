@@ -217,7 +217,9 @@ def get_finance_vendors(db: Session = Depends(get_db)):
 
 _TAX_TYPES = {"w2", "w4", "w9", "w8ben", "tax_form", "tax_return", "property_tax_bill", "schedule_k1",
               "sales_tax_return", "resale_certificate", "form_1040", "form_8949", "form_1065", "form_1120",
-              "form_1120s", "form_1095", "form_1098", "form_1098_t", "form_1098_e"}
+              "form_1120s", "form_1095", "form_1098", "form_1098_t", "form_1098_e",
+              "schedule_a", "schedule_b", "schedule_c", "schedule_d", "schedule_e", "schedule_se",
+              "form_1099_sa", "form_5498_sa", "form_ssa_1099"}
 
 
 def _num(v):
@@ -367,7 +369,10 @@ DOMAIN_TABS = {
     "finance": {
         "reconciliation": ("Bank & card statements", ["bank_statement", "credit_card_statement"]),
         "tax": ("Tax documents", ["tax_form", "tax_return", "w2", "property_tax_bill", "form_1040", "form_1099_int",
-                                  "form_1099_div", "form_1099_nec", "form_1099_b", "form_1099_r", "form_1098", "schedule_k1"]),
+                                  "form_1099_div", "form_1099_nec", "form_1099_b", "form_1099_r", "form_1098", "schedule_k1",
+                                  "form_1099_k", "form_1099_g", "form_1099_sa", "form_1098_t", "form_1098_e",
+                                  "form_1095", "form_5498_sa", "form_ssa_1099",
+                                  "schedule_a", "schedule_b", "schedule_c", "schedule_d", "schedule_e", "schedule_se"]),
         "expenses": ("Invoices & receipts", ["invoice", "receipt", "expense_report", "credit_memo", "purchase_order"]),
         "payments": ("Payments", ["payment_confirmation", "transaction_record"]),
         "reports": ("Financial reports", ["financial_statement", "sales_report", "forecast_report", "annual_report",

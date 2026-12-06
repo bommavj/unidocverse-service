@@ -203,6 +203,18 @@ def decide(aid: str, body: ApprovalDecision, request: Request,
         audit("client.created", actor=who, detail=f"{action.get('first_name')} {action.get('last_name')}",
               extra={"approval_id": aid, "client_id": cid, "doc_ids": action.get("doc_ids")})
         return {"ok": True, "status": status, "decisions": decisions, "client_id": cid}
+    if status == "approved" and action.get("type") == "create_insurance_client":
+        # Replay the insurance workflow, now allowed to create the client and its policy
+        from app.services.ams_workflow_service import PolicyWorkflow
+        result = {}
+        for did in action.get("doc_ids") or []:
+            result = PolicyWorkflow(db).run(did, action.get("doc_type") or "insurance_policy",
+                                            action.get("fields") or {}, {"carrier": action.get("carrier")},
+                                            allow_create=True)
+        db.commit()
+        audit("client.created", actor=who, detail=action.get("named_insured"),
+              extra={"approval_id": aid, "client_id": result.get("client_id"), "doc_ids": action.get("doc_ids")})
+        return {"ok": True, "status": status, "decisions": decisions, "client_id": result.get("client_id")}
     return {"ok": True, "status": status, "decisions": decisions}
 
 

@@ -36,7 +36,7 @@ class ComplianceAgent(BaseDomainAgent):
         try:
             rows = db.execute(text("""
                 SELECT risk_level, COUNT(*) AS cnt
-                FROM (SELECT * FROM doc_risk WHERE doc_id IN (SELECT id FROM documents WHERE tenant_id::text = :tenant_id)) doc_risk
+                FROM (SELECT *, CASE WHEN risk_score >= 80 THEN 'critical' WHEN risk_score >= 60 THEN 'high' WHEN risk_score >= 40 THEN 'medium' ELSE 'low' END AS risk_level FROM doc_risk WHERE doc_id IN (SELECT id::text FROM documents WHERE tenant_id::text = :tenant_id)) doc_risk
                 GROUP BY risk_level ORDER BY cnt DESC
             """), self.tp).fetchall()
             total = sum(r[1] for r in rows)
@@ -54,8 +54,8 @@ class ComplianceAgent(BaseDomainAgent):
             rows = db.execute(text("""
                 SELECT d.filename, dr.risk_level, dr.risk_score,
                        d.doc_type, d.created_at::date AS uploaded
-                FROM (SELECT * FROM doc_risk WHERE doc_id IN (SELECT id FROM documents WHERE tenant_id::text = :tenant_id)) dr
-                JOIN (SELECT * FROM documents WHERE tenant_id::text = :tenant_id) d ON d.id = dr.document_id
+                FROM (SELECT *, CASE WHEN risk_score >= 80 THEN 'critical' WHEN risk_score >= 60 THEN 'high' WHEN risk_score >= 40 THEN 'medium' ELSE 'low' END AS risk_level FROM doc_risk WHERE doc_id IN (SELECT id::text FROM documents WHERE tenant_id::text = :tenant_id)) dr
+                JOIN (SELECT * FROM documents WHERE tenant_id::text = :tenant_id) d ON d.id::text = dr.doc_id
                 WHERE dr.risk_level IN ('high','critical')
                 ORDER BY dr.risk_score DESC
             """), self.tp).fetchall()

@@ -68,3 +68,6 @@ tests/fixtures/*/out/
 # Local scratch scripts (reference personal documents on this machine) — never commit
 /test_*.py
 /check_*.py
+tests/eval/forms_bench/irs_blank/
+tests/eval/forms_bench/out/
+__pycache__/

@@ -13,10 +13,11 @@ from datetime import datetime
 from pathlib import Path
 from typing import AsyncGenerator, Dict, List, Optional
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
+from app.api.auth_router import get_current_user
 from app.services.folder_watcher_service import FolderWatcherService, WatcherStatus
 
 logger = logging.getLogger(__name__)
@@ -71,7 +72,8 @@ async def list_folders():
 
 
 @router.post("/folders", response_model=FolderConfig)
-async def add_folder(req: AddFolderRequest, background_tasks: BackgroundTasks):
+async def add_folder(req: AddFolderRequest, background_tasks: BackgroundTasks,
+                     current_user: dict = Depends(get_current_user)):
     """Add a new watch folder and start watching it."""
     svc = get_watcher_service()
 
@@ -91,6 +93,8 @@ async def add_folder(req: AddFolderRequest, background_tasks: BackgroundTasks):
         batch_size  = req.batch_size,
         max_workers = req.max_workers,
         label       = req.label or Path(req.path).name,
+        owner       = {"id": str(current_user["id"]), "username": current_user["username"],
+                       "role": current_user["role"], "tenant_id": str(current_user["tenant_id"])},
     )
 
     # Start watcher in background

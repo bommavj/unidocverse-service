@@ -29,6 +29,9 @@ FORM_TITLES = [
     ("1099_r",      r"\b1099-?r\b|distributions from pensions"),
     ("1099_k",      r"\b1099-?k\b|payment card and third party network"),
     ("1099_g",      r"\b1099-?g\b|certain government payments"),
+    ("1099_sa",     r"\b1099-?sa\b|distributions from an hsa"),
+    ("5498_sa",     r"\b5498-?sa\b|hsa, archer msa,? or medicare advantage msa information"),
+    ("ssa_1099",    r"\bssa-?1099\b|social security benefit statement"),
     ("1098_t",      r"\b1098-?t\b|tuition statement"),
     ("1098_e",      r"\b1098-?e\b|student loan interest statement"),
     ("1098",        r"\bform 1098\b|mortgage interest statement"),
@@ -48,10 +51,16 @@ FORM_TITLES = [
 FORM_DOC_TYPES = {
     "w2": "w2", "w4": "w4", "w7": "w7", "w9": "w9", "w8ben": "w8ben",
     "k1": "schedule_k1", "1040": "form_1040", "1040_sched": "form_1040", "8949": "form_8949",
+    "5498_sa": "form_5498_sa", "ssa_1099": "form_ssa_1099",
     "1120": "form_1120", "1120s": "form_1120s", "1065": "form_1065", "1095": "form_1095",
     "1098": "form_1098", "1098_t": "form_1098_t", "1098_e": "form_1098_e",
     **{k: f"form_{k}" for k in ("1099_nec", "1099_misc", "1099_int", "1099_div", "1099_b",
-                                "1099_da", "1099_r", "1099_k", "1099_g")},
+                                "1099_da", "1099_r", "1099_k", "1099_g", "1099_sa")},
+}
+
+# Each 1040 schedule keeps its own document type so it gets its own fields and checks
+SCHEDULE_DOC_TYPES = {"a": "schedule_a", "b": "schedule_b", "c": "schedule_c", "d": "schedule_d",
+                      "e": "schedule_e", "se": "schedule_se",
 }
 
 _S = r"\s*"
@@ -132,7 +141,13 @@ def detect_forms(text: str, header_only: bool = False) -> List[str]:
 def classify_form(text: str) -> Optional[str]:
     """Document type from the header, or None if no IRS form title is there."""
     kinds = detect_forms(text, header_only=True)
-    return FORM_DOC_TYPES.get(kinds[0]) if kinds else None
+    if not kinds:
+        return None
+    if kinds[0] == "1040_sched":
+        m = re.search(r"\bschedule (se|[a-e])\b\s*\(form 1040", (text or "")[:600], re.I)
+        if m:
+            return SCHEDULE_DOC_TYPES[m.group(1).lower()]
+    return FORM_DOC_TYPES.get(kinds[0])
 
 
 def parse_boxes(text: str, form: str) -> Dict[str, float]:

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from dataclasses import dataclass, asdict, field
 from typing import Dict, Any, List, Optional, Tuple
 
@@ -27,9 +28,20 @@ COVERAGE_TO_PREMIUM_WEAK = 10.0
 
 RISK_SCORE_MAX = 100
 
-COVERAGE_TYPE_LIABILITY = {"liability", "bodily injury", "property damage"}
+COVERAGE_TYPE_LIABILITY = {"liability", "bodily injury", "property damage", "each occurrence", "aggregate",
+                           "combined single limit", "personal & advertising", "personal and advertising",
+                           "products-completed", "medical expense", "damage to premises"}
 COVERAGE_TYPE_PROPERTY = {"property", "dwelling", "building", "contents", "personal property"}
-COVERAGE_TYPE_UM = {"uninsured", "underinsured", "UM", "UIM"}
+COVERAGE_TYPE_UM = {"uninsured", "underinsured", "um", "uim"}  # matched against lowercased types
+
+# Limits as a declarations page prints them ("Each Occurrence Limit $1,000,000"), read when the
+# extractor returned no coverage lines
+_DEC_LIMIT = re.compile(
+    r"(each occurrence(?: limit)?|general aggregate(?: limit)?|products-completed operations aggregate|"
+    r"personal (?:&|and) advertising injury|damage to premises rented|medical expense[^$\n]{0,20}|"
+    r"combined single limit[^$\n]{0,20}|uninsured motorist|underinsured motorist|building limit|"
+    r"business personal property|liability each occurrence|liability aggregate|dwelling|personal property)"
+    r"\s*\$\s*([\d,]+(?:\.\d{2})?)", re.I)
 
 RISK_WEIGHTS = {
     "no_coverage_items": 25,
@@ -308,6 +320,10 @@ class InsurancePolicyIntelligence:
         total_coverage_limit = self.safe_float(result.get("total_coverage_limit"))
 
         coverage_items = [CoverageItem.from_raw(i) for i in coverage_items_raw]
+        if not coverage_items and result.get("raw_text"):
+            coverage_items = [CoverageItem(type=label.strip(), limit=float(amount.replace(",", "")),
+                                           raw={"type": label.strip(), "limit": amount, "source": "text"})
+                              for label, amount in _DEC_LIMIT.findall(result["raw_text"])]
 
         coverage_summary = self._build_coverage_summary(coverage_items, total_coverage_limit)
         deductible_analysis = self._build_deductible_analysis(deductible, total_coverage_limit)
@@ -384,15 +400,18 @@ class InsurancePolicyIntelligence:
                 very_low_coverage_items += 1
 
             if any(k in t_norm for k in COVERAGE_TYPE_LIABILITY):
-                liability_coverage += limit
+                # occurrence, aggregate and sub-limits overlap; they do not add up
+                liability_coverage = max(liability_coverage, limit)
             if any(k in t_norm for k in COVERAGE_TYPE_PROPERTY):
                 property_coverage += limit
             if any(k in t_norm for k in COVERAGE_TYPE_UM):
                 um_coverage += limit
 
-        missing_liability = liability_coverage <= 0
-        missing_property = property_coverage <= 0
-        missing_um = um_coverage <= 0
+        # With no coverage lines read, nothing is known to be missing
+        known = coverage_count > 0
+        missing_liability = known and liability_coverage <= 0
+        missing_property = known and property_coverage <= 0
+        missing_um = known and um_coverage <= 0
 
         low_liability = liability_coverage > 0 and liability_coverage < MIN_RECOMMENDED_LIABILITY
         low_property = property_coverage > 0 and property_coverage < MIN_RECOMMENDED_PROPERTY

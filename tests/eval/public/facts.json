@@ -1,0 +1,2306 @@
+[
+ {
+  "filename": "invoice_01.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Printer paper (qty 7)",
+  "value": "$624.27",
+  "line": "Printer paper (qty 7) $624.27"
+ },
+ {
+  "filename": "invoice_01.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Toner cartridge (qty 12)",
+  "value": "$381.61",
+  "line": "Toner cartridge (qty 12) $381.61"
+ },
+ {
+  "filename": "invoice_01.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Invoice Date",
+  "value": "09/14/2026",
+  "line": "Invoice Date 09/14/2026"
+ },
+ {
+  "filename": "invoice_01.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Total Amount Due",
+  "value": "$1,697.15",
+  "line": "Total Amount Due $1,697.15"
+ },
+ {
+  "filename": "invoice_01.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Payment Due Date",
+  "value": "10/18/2026",
+  "line": "Payment Due Date 10/18/2026"
+ },
+ {
+  "filename": "invoice_01.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Invoice Number",
+  "value": "INV-5881399",
+  "line": "Invoice Number INV-5881399"
+ },
+ {
+  "filename": "invoice_02.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Packing tape (qty 9)",
+  "value": "$828.41",
+  "line": "Packing tape (qty 9) $828.41"
+ },
+ {
+  "filename": "invoice_02.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Subtotal Amount",
+  "value": "$2,495.83",
+  "line": "Subtotal Amount $2,495.83"
+ },
+ {
+  "filename": "invoice_02.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Invoice Number",
+  "value": "INV-8447294",
+  "line": "Invoice Number INV-8447294"
+ },
+ {
+  "filename": "invoice_02.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Toner cartridge (qty 20)",
+  "value": "$405.88",
+  "line": "Toner cartridge (qty 20) $405.88"
+ },
+ {
+  "filename": "invoice_02.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Invoice Date",
+  "value": "01/28/2026",
+  "line": "Invoice Date 01/28/2026"
+ },
+ {
+  "filename": "invoice_02.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Battery pack (qty 13)",
+  "value": "$792.87",
+  "line": "Battery pack (qty 13) $792.87"
+ },
+ {
+  "filename": "invoice_03.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Packing tape (qty 17)",
+  "value": "$511.41",
+  "line": "Packing tape (qty 17) $511.41"
+ },
+ {
+  "filename": "invoice_03.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Invoice Number",
+  "value": "INV-0819672",
+  "line": "Invoice Number INV-0819672"
+ },
+ {
+  "filename": "invoice_03.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Sales Tax Amount",
+  "value": "$160.89",
+  "line": "Sales Tax Amount $160.89"
+ },
+ {
+  "filename": "invoice_03.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Invoice Date",
+  "value": "08/08/2026",
+  "line": "Invoice Date 08/08/2026"
+ },
+ {
+  "filename": "invoice_03.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Steel brackets (qty 13)",
+  "value": "$640.56",
+  "line": "Steel brackets (qty 13) $640.56"
+ },
+ {
+  "filename": "invoice_03.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Total Amount Due",
+  "value": "$2,111.09",
+  "line": "Total Amount Due $2,111.09"
+ },
+ {
+  "filename": "invoice_04.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Invoice Date",
+  "value": "09/25/2026",
+  "line": "Invoice Date 09/25/2026"
+ },
+ {
+  "filename": "invoice_04.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Printer paper (qty 17)",
+  "value": "$417.07",
+  "line": "Printer paper (qty 17) $417.07"
+ },
+ {
+  "filename": "invoice_04.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Subtotal Amount",
+  "value": "$1,985.09",
+  "line": "Subtotal Amount $1,985.09"
+ },
+ {
+  "filename": "invoice_04.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Payment Due Date",
+  "value": "08/26/2026",
+  "line": "Payment Due Date 08/26/2026"
+ },
+ {
+  "filename": "invoice_04.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Invoice Number",
+  "value": "INV-8753477",
+  "line": "Invoice Number INV-8753477"
+ },
+ {
+  "filename": "invoice_04.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Total Amount Due",
+  "value": "$2,148.86",
+  "line": "Total Amount Due $2,148.86"
+ },
+ {
+  "filename": "invoice_05.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Payment Due Date",
+  "value": "02/20/2026",
+  "line": "Payment Due Date 02/20/2026"
+ },
+ {
+  "filename": "invoice_05.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Sales Tax Amount",
+  "value": "$193.78",
+  "line": "Sales Tax Amount $193.78"
+ },
+ {
+  "filename": "invoice_05.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Toner cartridge (qty 12)",
+  "value": "$862.48",
+  "line": "Toner cartridge (qty 12) $862.48"
+ },
+ {
+  "filename": "invoice_05.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Subtotal Amount",
+  "value": "$2,348.90",
+  "line": "Subtotal Amount $2,348.90"
+ },
+ {
+  "filename": "invoice_05.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Label stock (qty 11)",
+  "value": "$173.09",
+  "line": "Label stock (qty 11) $173.09"
+ },
+ {
+  "filename": "invoice_05.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Invoice Date",
+  "value": "10/18/2026",
+  "line": "Invoice Date 10/18/2026"
+ },
+ {
+  "filename": "invoice_06.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Printer paper (qty 1)",
+  "value": "$595.79",
+  "line": "Printer paper (qty 1) $595.79"
+ },
+ {
+  "filename": "invoice_06.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Cloud hosting (qty 12)",
+  "value": "$84.18",
+  "line": "Cloud hosting (qty 12) $84.18"
+ },
+ {
+  "filename": "invoice_06.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Subtotal Amount",
+  "value": "$1,116.81",
+  "line": "Subtotal Amount $1,116.81"
+ },
+ {
+  "filename": "invoice_06.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Payment Due Date",
+  "value": "07/13/2026",
+  "line": "Payment Due Date 07/13/2026"
+ },
+ {
+  "filename": "invoice_06.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Invoice Number",
+  "value": "INV-8416229",
+  "line": "Invoice Number INV-8416229"
+ },
+ {
+  "filename": "invoice_06.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Safety gloves (qty 3)",
+  "value": "$374.84",
+  "line": "Safety gloves (qty 3) $374.84"
+ },
+ {
+  "filename": "invoice_07.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Subtotal Amount",
+  "value": "$1,417.46",
+  "line": "Subtotal Amount $1,417.46"
+ },
+ {
+  "filename": "invoice_07.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Invoice Number",
+  "value": "INV-9922983",
+  "line": "Invoice Number INV-9922983"
+ },
+ {
+  "filename": "invoice_07.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Payment Due Date",
+  "value": "06/15/2026",
+  "line": "Payment Due Date 06/15/2026"
+ },
+ {
+  "filename": "invoice_07.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Packing tape (qty 2)",
+  "value": "$840.62",
+  "line": "Packing tape (qty 2) $840.62"
+ },
+ {
+  "filename": "invoice_07.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Toner cartridge (qty 18)",
+  "value": "$78.90",
+  "line": "Toner cartridge (qty 18) $78.90"
+ },
+ {
+  "filename": "invoice_07.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Invoice Date",
+  "value": "07/20/2026",
+  "line": "Invoice Date 07/20/2026"
+ },
+ {
+  "filename": "invoice_08.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Sales Tax Amount",
+  "value": "$123.57",
+  "line": "Sales Tax Amount $123.57"
+ },
+ {
+  "filename": "invoice_08.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Shipping crates (qty 6)",
+  "value": "$287.40",
+  "line": "Shipping crates (qty 6) $287.40"
+ },
+ {
+  "filename": "invoice_08.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Invoice Date",
+  "value": "09/14/2026",
+  "line": "Invoice Date 09/14/2026"
+ },
+ {
+  "filename": "invoice_08.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Courier fee (qty 17)",
+  "value": "$422.34",
+  "line": "Courier fee (qty 17) $422.34"
+ },
+ {
+  "filename": "invoice_08.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Subtotal Amount",
+  "value": "$1,497.86",
+  "line": "Subtotal Amount $1,497.86"
+ },
+ {
+  "filename": "invoice_08.pdf",
+  "doc_type": "invoice",
+  "page": 1,
+  "label": "Steel brackets (qty 16)",
+  "value": "$320.18",
+  "line": "Steel brackets (qty 16) $320.18"
+ },
+ {
+  "filename": "paystub_01.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Gross Pay",
+  "value": "$6,558.82",
+  "line": "Gross Pay $6,558.82"
+ },
+ {
+  "filename": "paystub_01.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Pay Period Ending",
+  "value": "06/28/2026",
+  "line": "Pay Period Ending 06/28/2026"
+ },
+ {
+  "filename": "paystub_01.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Federal Income Tax Withheld",
+  "value": "$918.23",
+  "line": "Federal Income Tax Withheld $918.23"
+ },
+ {
+  "filename": "paystub_01.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "State Income Tax Withheld",
+  "value": "$327.94",
+  "line": "State Income Tax Withheld $327.94"
+ },
+ {
+  "filename": "paystub_01.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Medicare Tax",
+  "value": "$95.10",
+  "line": "Medicare Tax $95.10"
+ },
+ {
+  "filename": "paystub_01.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Net Pay Amount",
+  "value": "$4,722.35",
+  "line": "Net Pay Amount $4,722.35"
+ },
+ {
+  "filename": "paystub_02.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Pay Date",
+  "value": "03/04/2026",
+  "line": "Pay Date 03/04/2026"
+ },
+ {
+  "filename": "paystub_02.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Pay Period Ending",
+  "value": "02/14/2026",
+  "line": "Pay Period Ending 02/14/2026"
+ },
+ {
+  "filename": "paystub_02.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Social Security Tax",
+  "value": "$462.87",
+  "line": "Social Security Tax $462.87"
+ },
+ {
+  "filename": "paystub_02.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Year To Date Gross",
+  "value": "$104,519.10",
+  "line": "Year To Date Gross $104,519.10"
+ },
+ {
+  "filename": "paystub_02.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Federal Income Tax Withheld",
+  "value": "$1,045.19",
+  "line": "Federal Income Tax Withheld $1,045.19"
+ },
+ {
+  "filename": "paystub_02.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Employee ID",
+  "value": "EMP948214",
+  "line": "Employee ID EMP948214"
+ },
+ {
+  "filename": "paystub_03.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Federal Income Tax Withheld",
+  "value": "$435.92",
+  "line": "Federal Income Tax Withheld $435.92"
+ },
+ {
+  "filename": "paystub_03.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Pay Period Ending",
+  "value": "05/14/2026",
+  "line": "Pay Period Ending 05/14/2026"
+ },
+ {
+  "filename": "paystub_03.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Net Pay Amount",
+  "value": "$2,241.89",
+  "line": "Net Pay Amount $2,241.89"
+ },
+ {
+  "filename": "paystub_03.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Social Security Tax",
+  "value": "$193.05",
+  "line": "Social Security Tax $193.05"
+ },
+ {
+  "filename": "paystub_03.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Year To Date Gross",
+  "value": "$9,341.19",
+  "line": "Year To Date Gross $9,341.19"
+ },
+ {
+  "filename": "paystub_03.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Medicare Tax",
+  "value": "$45.15",
+  "line": "Medicare Tax $45.15"
+ },
+ {
+  "filename": "paystub_04.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Social Security Tax",
+  "value": "$344.31",
+  "line": "Social Security Tax $344.31"
+ },
+ {
+  "filename": "paystub_04.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Net Pay Amount",
+  "value": "$3,998.39",
+  "line": "Net Pay Amount $3,998.39"
+ },
+ {
+  "filename": "paystub_04.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Federal Income Tax Withheld",
+  "value": "$777.46",
+  "line": "Federal Income Tax Withheld $777.46"
+ },
+ {
+  "filename": "paystub_04.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Gross Pay",
+  "value": "$5,553.32",
+  "line": "Gross Pay $5,553.32"
+ },
+ {
+  "filename": "paystub_04.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Pay Date",
+  "value": "10/15/2026",
+  "line": "Pay Date 10/15/2026"
+ },
+ {
+  "filename": "paystub_04.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Year To Date Gross",
+  "value": "$33,319.90",
+  "line": "Year To Date Gross $33,319.90"
+ },
+ {
+  "filename": "paystub_05.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Gross Pay",
+  "value": "$6,411.96",
+  "line": "Gross Pay $6,411.96"
+ },
+ {
+  "filename": "paystub_05.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Net Pay Amount",
+  "value": "$4,616.61",
+  "line": "Net Pay Amount $4,616.61"
+ },
+ {
+  "filename": "paystub_05.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Employee ID",
+  "value": "EMP045414",
+  "line": "Employee ID EMP045414"
+ },
+ {
+  "filename": "paystub_05.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Social Security Tax",
+  "value": "$397.54",
+  "line": "Social Security Tax $397.54"
+ },
+ {
+  "filename": "paystub_05.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "State Income Tax Withheld",
+  "value": "$320.60",
+  "line": "State Income Tax Withheld $320.60"
+ },
+ {
+  "filename": "paystub_05.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Pay Period Ending",
+  "value": "07/11/2026",
+  "line": "Pay Period Ending 07/11/2026"
+ },
+ {
+  "filename": "paystub_06.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Social Security Tax",
+  "value": "$343.68",
+  "line": "Social Security Tax $343.68"
+ },
+ {
+  "filename": "paystub_06.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Medicare Tax",
+  "value": "$80.38",
+  "line": "Medicare Tax $80.38"
+ },
+ {
+  "filename": "paystub_06.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Net Pay Amount",
+  "value": "$3,991.18",
+  "line": "Net Pay Amount $3,991.18"
+ },
+ {
+  "filename": "paystub_06.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Gross Pay",
+  "value": "$5,543.30",
+  "line": "Gross Pay $5,543.30"
+ },
+ {
+  "filename": "paystub_06.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Pay Period Ending",
+  "value": "11/21/2026",
+  "line": "Pay Period Ending 11/21/2026"
+ },
+ {
+  "filename": "paystub_06.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "State Income Tax Withheld",
+  "value": "$277.16",
+  "line": "State Income Tax Withheld $277.16"
+ },
+ {
+  "filename": "paystub_07.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Net Pay Amount",
+  "value": "$1,852.47",
+  "line": "Net Pay Amount $1,852.47"
+ },
+ {
+  "filename": "paystub_07.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "State Income Tax Withheld",
+  "value": "$128.64",
+  "line": "State Income Tax Withheld $128.64"
+ },
+ {
+  "filename": "paystub_07.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Medicare Tax",
+  "value": "$37.31",
+  "line": "Medicare Tax $37.31"
+ },
+ {
+  "filename": "paystub_07.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Pay Date",
+  "value": "03/08/2026",
+  "line": "Pay Date 03/08/2026"
+ },
+ {
+  "filename": "paystub_07.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Year To Date Gross",
+  "value": "$28,301.67",
+  "line": "Year To Date Gross $28,301.67"
+ },
+ {
+  "filename": "paystub_07.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Pay Period Ending",
+  "value": "05/26/2026",
+  "line": "Pay Period Ending 05/26/2026"
+ },
+ {
+  "filename": "paystub_08.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Gross Pay",
+  "value": "$2,816.29",
+  "line": "Gross Pay $2,816.29"
+ },
+ {
+  "filename": "paystub_08.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "State Income Tax Withheld",
+  "value": "$140.81",
+  "line": "State Income Tax Withheld $140.81"
+ },
+ {
+  "filename": "paystub_08.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Employee ID",
+  "value": "EMP280845",
+  "line": "Employee ID EMP280845"
+ },
+ {
+  "filename": "paystub_08.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Pay Period Ending",
+  "value": "11/17/2026",
+  "line": "Pay Period Ending 11/17/2026"
+ },
+ {
+  "filename": "paystub_08.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Social Security Tax",
+  "value": "$174.61",
+  "line": "Social Security Tax $174.61"
+ },
+ {
+  "filename": "paystub_08.pdf",
+  "doc_type": "payroll",
+  "page": 1,
+  "label": "Federal Income Tax Withheld",
+  "value": "$394.28",
+  "line": "Federal Income Tax Withheld $394.28"
+ },
+ {
+  "filename": "w2_01.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 16 State Wages",
+  "value": "$103,482.84",
+  "line": "Box 16 State Wages $103,482.84"
+ },
+ {
+  "filename": "w2_01.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 17 State Income Tax",
+  "value": "$4,656.73",
+  "line": "Box 17 State Income Tax $4,656.73"
+ },
+ {
+  "filename": "w2_01.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 6 Medicare Tax Withheld",
+  "value": "$1,500.50",
+  "line": "Box 6 Medicare Tax Withheld $1,500.50"
+ },
+ {
+  "filename": "w2_01.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 5 Medicare Wages",
+  "value": "$103,482.84",
+  "line": "Box 5 Medicare Wages $103,482.84"
+ },
+ {
+  "filename": "w2_01.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 4 Social Security Tax Withheld",
+  "value": "$6,415.94",
+  "line": "Box 4 Social Security Tax Withheld $6,415.94"
+ },
+ {
+  "filename": "w2_01.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 2 Federal Income Tax Withheld",
+  "value": "$13,452.77",
+  "line": "Box 2 Federal Income Tax Withheld $13,452.77"
+ },
+ {
+  "filename": "w2_02.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 1 Wages Tips Other Compensation",
+  "value": "$132,258.61",
+  "line": "Box 1 Wages Tips Other Compensation $132,258.61"
+ },
+ {
+  "filename": "w2_02.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 4 Social Security Tax Withheld",
+  "value": "$8,200.03",
+  "line": "Box 4 Social Security Tax Withheld $8,200.03"
+ },
+ {
+  "filename": "w2_02.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 2 Federal Income Tax Withheld",
+  "value": "$17,193.62",
+  "line": "Box 2 Federal Income Tax Withheld $17,193.62"
+ },
+ {
+  "filename": "w2_02.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 16 State Wages",
+  "value": "$132,258.61",
+  "line": "Box 16 State Wages $132,258.61"
+ },
+ {
+  "filename": "w2_02.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 6 Medicare Tax Withheld",
+  "value": "$1,917.75",
+  "line": "Box 6 Medicare Tax Withheld $1,917.75"
+ },
+ {
+  "filename": "w2_02.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 17 State Income Tax",
+  "value": "$5,951.64",
+  "line": "Box 17 State Income Tax $5,951.64"
+ },
+ {
+  "filename": "w2_03.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 17 State Income Tax",
+  "value": "$8,284.63",
+  "line": "Box 17 State Income Tax $8,284.63"
+ },
+ {
+  "filename": "w2_03.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 2 Federal Income Tax Withheld",
+  "value": "$23,933.38",
+  "line": "Box 2 Federal Income Tax Withheld $23,933.38"
+ },
+ {
+  "filename": "w2_03.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 4 Social Security Tax Withheld",
+  "value": "$10,453.20",
+  "line": "Box 4 Social Security Tax Withheld $10,453.20"
+ },
+ {
+  "filename": "w2_03.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Employer Identification Number",
+  "value": "37-9490668",
+  "line": "Employer Identification Number 37-9490668"
+ },
+ {
+  "filename": "w2_03.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 5 Medicare Wages",
+  "value": "$184,102.93",
+  "line": "Box 5 Medicare Wages $184,102.93"
+ },
+ {
+  "filename": "w2_03.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 1 Wages Tips Other Compensation",
+  "value": "$184,102.93",
+  "line": "Box 1 Wages Tips Other Compensation $184,102.93"
+ },
+ {
+  "filename": "w2_04.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 5 Medicare Wages",
+  "value": "$116,586.45",
+  "line": "Box 5 Medicare Wages $116,586.45"
+ },
+ {
+  "filename": "w2_04.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 2 Federal Income Tax Withheld",
+  "value": "$15,156.24",
+  "line": "Box 2 Federal Income Tax Withheld $15,156.24"
+ },
+ {
+  "filename": "w2_04.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 3 Social Security Wages",
+  "value": "$116,586.45",
+  "line": "Box 3 Social Security Wages $116,586.45"
+ },
+ {
+  "filename": "w2_04.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 1 Wages Tips Other Compensation",
+  "value": "$116,586.45",
+  "line": "Box 1 Wages Tips Other Compensation $116,586.45"
+ },
+ {
+  "filename": "w2_04.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Employer Identification Number",
+  "value": "43-4093244",
+  "line": "Employer Identification Number 43-4093244"
+ },
+ {
+  "filename": "w2_04.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 6 Medicare Tax Withheld",
+  "value": "$1,690.50",
+  "line": "Box 6 Medicare Tax Withheld $1,690.50"
+ },
+ {
+  "filename": "w2_05.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 1 Wages Tips Other Compensation",
+  "value": "$56,230.08",
+  "line": "Box 1 Wages Tips Other Compensation $56,230.08"
+ },
+ {
+  "filename": "w2_05.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Employer Identification Number",
+  "value": "78-2802582",
+  "line": "Employer Identification Number 78-2802582"
+ },
+ {
+  "filename": "w2_05.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 6 Medicare Tax Withheld",
+  "value": "$815.34",
+  "line": "Box 6 Medicare Tax Withheld $815.34"
+ },
+ {
+  "filename": "w2_05.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 2 Federal Income Tax Withheld",
+  "value": "$7,309.91",
+  "line": "Box 2 Federal Income Tax Withheld $7,309.91"
+ },
+ {
+  "filename": "w2_05.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 16 State Wages",
+  "value": "$56,230.08",
+  "line": "Box 16 State Wages $56,230.08"
+ },
+ {
+  "filename": "w2_05.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 5 Medicare Wages",
+  "value": "$56,230.08",
+  "line": "Box 5 Medicare Wages $56,230.08"
+ },
+ {
+  "filename": "w2_06.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 1 Wages Tips Other Compensation",
+  "value": "$47,182.96",
+  "line": "Box 1 Wages Tips Other Compensation $47,182.96"
+ },
+ {
+  "filename": "w2_06.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 6 Medicare Tax Withheld",
+  "value": "$684.15",
+  "line": "Box 6 Medicare Tax Withheld $684.15"
+ },
+ {
+  "filename": "w2_06.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 2 Federal Income Tax Withheld",
+  "value": "$6,133.79",
+  "line": "Box 2 Federal Income Tax Withheld $6,133.79"
+ },
+ {
+  "filename": "w2_06.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 4 Social Security Tax Withheld",
+  "value": "$2,925.34",
+  "line": "Box 4 Social Security Tax Withheld $2,925.34"
+ },
+ {
+  "filename": "w2_06.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 16 State Wages",
+  "value": "$47,182.96",
+  "line": "Box 16 State Wages $47,182.96"
+ },
+ {
+  "filename": "w2_06.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Employer Identification Number",
+  "value": "29-9932157",
+  "line": "Employer Identification Number 29-9932157"
+ },
+ {
+  "filename": "w2_07.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 1 Wages Tips Other Compensation",
+  "value": "$85,219.03",
+  "line": "Box 1 Wages Tips Other Compensation $85,219.03"
+ },
+ {
+  "filename": "w2_07.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 17 State Income Tax",
+  "value": "$3,834.86",
+  "line": "Box 17 State Income Tax $3,834.86"
+ },
+ {
+  "filename": "w2_07.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 6 Medicare Tax Withheld",
+  "value": "$1,235.68",
+  "line": "Box 6 Medicare Tax Withheld $1,235.68"
+ },
+ {
+  "filename": "w2_07.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 3 Social Security Wages",
+  "value": "$85,219.03",
+  "line": "Box 3 Social Security Wages $85,219.03"
+ },
+ {
+  "filename": "w2_07.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 2 Federal Income Tax Withheld",
+  "value": "$11,078.47",
+  "line": "Box 2 Federal Income Tax Withheld $11,078.47"
+ },
+ {
+  "filename": "w2_07.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 4 Social Security Tax Withheld",
+  "value": "$5,283.58",
+  "line": "Box 4 Social Security Tax Withheld $5,283.58"
+ },
+ {
+  "filename": "w2_08.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 16 State Wages",
+  "value": "$58,278.92",
+  "line": "Box 16 State Wages $58,278.92"
+ },
+ {
+  "filename": "w2_08.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 3 Social Security Wages",
+  "value": "$58,278.92",
+  "line": "Box 3 Social Security Wages $58,278.92"
+ },
+ {
+  "filename": "w2_08.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 6 Medicare Tax Withheld",
+  "value": "$845.04",
+  "line": "Box 6 Medicare Tax Withheld $845.04"
+ },
+ {
+  "filename": "w2_08.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 5 Medicare Wages",
+  "value": "$58,278.92",
+  "line": "Box 5 Medicare Wages $58,278.92"
+ },
+ {
+  "filename": "w2_08.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 2 Federal Income Tax Withheld",
+  "value": "$7,576.26",
+  "line": "Box 2 Federal Income Tax Withheld $7,576.26"
+ },
+ {
+  "filename": "w2_08.pdf",
+  "doc_type": "w2",
+  "page": 1,
+  "label": "Box 4 Social Security Tax Withheld",
+  "value": "$3,613.29",
+  "line": "Box 4 Social Security Tax Withheld $3,613.29"
+ },
+ {
+  "filename": "bankstatement_01.pdf",
+  "doc_type": "bank_statement",
+  "page": 3,
+  "label": "09/23/2026 Card purchase Bluepeak Logistics",
+  "value": "$167.37",
+  "line": "09/23/2026 Card purchase Bluepeak Logistics $167.37"
+ },
+ {
+  "filename": "bankstatement_01.pdf",
+  "doc_type": "bank_statement",
+  "page": 3,
+  "label": "07/27/2026 Card purchase Northwind Supply",
+  "value": "$499.82",
+  "line": "07/27/2026 Card purchase Northwind Supply $499.82"
+ },
+ {
+  "filename": "bankstatement_01.pdf",
+  "doc_type": "bank_statement",
+  "page": 2,
+  "label": "08/22/2026 Card purchase Cedar Ridge Print",
+  "value": "$543.53",
+  "line": "08/22/2026 Card purchase Cedar Ridge Print $543.53"
+ },
+ {
+  "filename": "bankstatement_01.pdf",
+  "doc_type": "bank_statement",
+  "page": 1,
+  "label": "Account Number",
+  "value": "****6327",
+  "line": "Account Number ****6327"
+ },
+ {
+  "filename": "bankstatement_01.pdf",
+  "doc_type": "bank_statement",
+  "page": 3,
+  "label": "12/06/2026 Card purchase Willow Creek Energy",
+  "value": "$14.65",
+  "line": "12/06/2026 Card purchase Willow Creek Energy $14.65"
+ },
+ {
+  "filename": "bankstatement_01.pdf",
+  "doc_type": "bank_statement",
+  "page": 3,
+  "label": "04/14/2026 Card purchase Silverline Telecom",
+  "value": "$230.57",
+  "line": "04/14/2026 Card purchase Silverline Telecom $230.57"
+ },
+ {
+  "filename": "bankstatement_02.pdf",
+  "doc_type": "bank_statement",
+  "page": 3,
+  "label": "08/26/2026 Card purchase Lakeside Hardware",
+  "value": "$239.43",
+  "line": "08/26/2026 Card purchase Lakeside Hardware $239.43"
+ },
+ {
+  "filename": "bankstatement_02.pdf",
+  "doc_type": "bank_statement",
+  "page": 3,
+  "label": "06/12/2026 Card purchase Harbor Light Foods",
+  "value": "$208.86",
+  "line": "06/12/2026 Card purchase Harbor Light Foods $208.86"
+ },
+ {
+  "filename": "bankstatement_02.pdf",
+  "doc_type": "bank_statement",
+  "page": 2,
+  "label": "07/02/2026 Card purchase Bluepeak Logistics",
+  "value": "$125.08",
+  "line": "07/02/2026 Card purchase Bluepeak Logistics $125.08"
+ },
+ {
+  "filename": "bankstatement_02.pdf",
+  "doc_type": "bank_statement",
+  "page": 1,
+  "label": "Total Deposits",
+  "value": "$4,965.93",
+  "line": "Total Deposits $4,965.93"
+ },
+ {
+  "filename": "bankstatement_02.pdf",
+  "doc_type": "bank_statement",
+  "page": 3,
+  "label": "11/16/2026 Card purchase Summit Tooling",
+  "value": "$92.20",
+  "line": "11/16/2026 Card purchase Summit Tooling $92.20"
+ },
+ {
+  "filename": "bankstatement_02.pdf",
+  "doc_type": "bank_statement",
+  "page": 1,
+  "label": "Account Number",
+  "value": "****4503",
+  "line": "Account Number ****4503"
+ },
+ {
+  "filename": "bankstatement_03.pdf",
+  "doc_type": "bank_statement",
+  "page": 1,
+  "label": "Statement Period Start",
+  "value": "10/03/2026",
+  "line": "Statement Period Start 10/03/2026"
+ },
+ {
+  "filename": "bankstatement_03.pdf",
+  "doc_type": "bank_statement",
+  "page": 2,
+  "label": "04/14/2026 Card purchase Orchard Bay Market",
+  "value": "$329.08",
+  "line": "04/14/2026 Card purchase Orchard Bay Market $329.08"
+ },
+ {
+  "filename": "bankstatement_03.pdf",
+  "doc_type": "bank_statement",
+  "page": 2,
+  "label": "09/05/2026 Card purchase Cedar Ridge Print",
+  "value": "$332.65",
+  "line": "09/05/2026 Card purchase Cedar Ridge Print $332.65"
+ },
+ {
+  "filename": "bankstatement_03.pdf",
+  "doc_type": "bank_statement",
+  "page": 3,
+  "label": "07/18/2026 Card purchase Summit Tooling",
+  "value": "$396.83",
+  "line": "07/18/2026 Card purchase Summit Tooling $396.83"
+ },
+ {
+  "filename": "bankstatement_03.pdf",
+  "doc_type": "bank_statement",
+  "page": 1,
+  "label": "Beginning Balance",
+  "value": "$7,795.01",
+  "line": "Beginning Balance $7,795.01"
+ },
+ {
+  "filename": "bankstatement_03.pdf",
+  "doc_type": "bank_statement",
+  "page": 3,
+  "label": "09/07/2026 Card purchase Lakeside Hardware",
+  "value": "$104.06",
+  "line": "09/07/2026 Card purchase Lakeside Hardware $104.06"
+ },
+ {
+  "filename": "bankstatement_04.pdf",
+  "doc_type": "bank_statement",
+  "page": 2,
+  "label": "06/05/2026 Card purchase Pinecrest Cleaning",
+  "value": "$459.76",
+  "line": "06/05/2026 Card purchase Pinecrest Cleaning $459.76"
+ },
+ {
+  "filename": "bankstatement_04.pdf",
+  "doc_type": "bank_statement",
+  "page": 2,
+  "label": "12/23/2026 Card purchase Summit Tooling",
+  "value": "$522.10",
+  "line": "12/23/2026 Card purchase Summit Tooling $522.10"
+ },
+ {
+  "filename": "bankstatement_04.pdf",
+  "doc_type": "bank_statement",
+  "page": 3,
+  "label": "04/08/2026 Card purchase Willow Creek Energy",
+  "value": "$426.15",
+  "line": "04/08/2026 Card purchase Willow Creek Energy $426.15"
+ },
+ {
+  "filename": "bankstatement_04.pdf",
+  "doc_type": "bank_statement",
+  "page": 3,
+  "label": "08/07/2026 Card purchase Maple Court Cafe",
+  "value": "$243.33",
+  "line": "08/07/2026 Card purchase Maple Court Cafe $243.33"
+ },
+ {
+  "filename": "bankstatement_04.pdf",
+  "doc_type": "bank_statement",
+  "page": 2,
+  "label": "02/12/2026 Card purchase Northwind Supply",
+  "value": "$378.36",
+  "line": "02/12/2026 Card purchase Northwind Supply $378.36"
+ },
+ {
+  "filename": "bankstatement_04.pdf",
+  "doc_type": "bank_statement",
+  "page": 3,
+  "label": "09/28/2026 Card purchase Lakeside Hardware",
+  "value": "$274.69",
+  "line": "09/28/2026 Card purchase Lakeside Hardware $274.69"
+ },
+ {
+  "filename": "bankstatement_05.pdf",
+  "doc_type": "bank_statement",
+  "page": 1,
+  "label": "Beginning Balance",
+  "value": "$6,367.98",
+  "line": "Beginning Balance $6,367.98"
+ },
+ {
+  "filename": "bankstatement_05.pdf",
+  "doc_type": "bank_statement",
+  "page": 3,
+  "label": "02/27/2026 Card purchase Orchard Bay Market",
+  "value": "$182.51",
+  "line": "02/27/2026 Card purchase Orchard Bay Market $182.51"
+ },
+ {
+  "filename": "bankstatement_05.pdf",
+  "doc_type": "bank_statement",
+  "page": 3,
+  "label": "08/12/2026 Card purchase Redwood Office Goods",
+  "value": "$353.13",
+  "line": "08/12/2026 Card purchase Redwood Office Goods $353.13"
+ },
+ {
+  "filename": "bankstatement_05.pdf",
+  "doc_type": "bank_statement",
+  "page": 2,
+  "label": "09/08/2026 Card purchase Northwind Supply",
+  "value": "$620.83",
+  "line": "09/08/2026 Card purchase Northwind Supply $620.83"
+ },
+ {
+  "filename": "bankstatement_05.pdf",
+  "doc_type": "bank_statement",
+  "page": 1,
+  "label": "Statement Period Start",
+  "value": "06/23/2026",
+  "line": "Statement Period Start 06/23/2026"
+ },
+ {
+  "filename": "bankstatement_05.pdf",
+  "doc_type": "bank_statement",
+  "page": 2,
+  "label": "08/17/2026 Card purchase Lakeside Hardware",
+  "value": "$298.85",
+  "line": "08/17/2026 Card purchase Lakeside Hardware $298.85"
+ },
+ {
+  "filename": "bankstatement_06.pdf",
+  "doc_type": "bank_statement",
+  "page": 1,
+  "label": "Account Number",
+  "value": "****9780",
+  "line": "Account Number ****9780"
+ },
+ {
+  "filename": "bankstatement_06.pdf",
+  "doc_type": "bank_statement",
+  "page": 2,
+  "label": "04/25/2026 Card purchase Maple Court Cafe",
+  "value": "$79.87",
+  "line": "04/25/2026 Card purchase Maple Court Cafe $79.87"
+ },
+ {
+  "filename": "bankstatement_06.pdf",
+  "doc_type": "bank_statement",
+  "page": 1,
+  "label": "Ending Balance",
+  "value": "$1,964.01",
+  "line": "Ending Balance $1,964.01"
+ },
+ {
+  "filename": "bankstatement_06.pdf",
+  "doc_type": "bank_statement",
+  "page": 2,
+  "label": "04/17/2026 Card purchase Orchard Bay Market",
+  "value": "$552.27",
+  "line": "04/17/2026 Card purchase Orchard Bay Market $552.27"
+ },
+ {
+  "filename": "bankstatement_06.pdf",
+  "doc_type": "bank_statement",
+  "page": 1,
+  "label": "Statement Period Start",
+  "value": "03/11/2026",
+  "line": "Statement Period Start 03/11/2026"
+ },
+ {
+  "filename": "bankstatement_06.pdf",
+  "doc_type": "bank_statement",
+  "page": 2,
+  "label": "06/14/2026 Card purchase Silverline Telecom",
+  "value": "$34.09",
+  "line": "06/14/2026 Card purchase Silverline Telecom $34.09"
+ },
+ {
+  "filename": "bankstatement_07.pdf",
+  "doc_type": "bank_statement",
+  "page": 3,
+  "label": "05/03/2026 Card purchase Bluepeak Logistics",
+  "value": "$567.71",
+  "line": "05/03/2026 Card purchase Bluepeak Logistics $567.71"
+ },
+ {
+  "filename": "bankstatement_07.pdf",
+  "doc_type": "bank_statement",
+  "page": 1,
+  "label": "Ending Balance",
+  "value": "$7,272.21",
+  "line": "Ending Balance $7,272.21"
+ },
+ {
+  "filename": "bankstatement_07.pdf",
+  "doc_type": "bank_statement",
+  "page": 2,
+  "label": "11/26/2026 Card purchase Harbor Light Foods",
+  "value": "$458.38",
+  "line": "11/26/2026 Card purchase Harbor Light Foods $458.38"
+ },
+ {
+  "filename": "bankstatement_07.pdf",
+  "doc_type": "bank_statement",
+  "page": 3,
+  "label": "04/01/2026 Card purchase Silverline Telecom",
+  "value": "$189.32",
+  "line": "04/01/2026 Card purchase Silverline Telecom $189.32"
+ },
+ {
+  "filename": "bankstatement_07.pdf",
+  "doc_type": "bank_statement",
+  "page": 3,
+  "label": "08/02/2026 Card purchase Willow Creek Energy",
+  "value": "$192.11",
+  "line": "08/02/2026 Card purchase Willow Creek Energy $192.11"
+ },
+ {
+  "filename": "bankstatement_07.pdf",
+  "doc_type": "bank_statement",
+  "page": 1,
+  "label": "Account Number",
+  "value": "****9182",
+  "line": "Account Number ****9182"
+ },
+ {
+  "filename": "bankstatement_08.pdf",
+  "doc_type": "bank_statement",
+  "page": 2,
+  "label": "12/25/2026 Card purchase Cedar Ridge Print",
+  "value": "$90.34",
+  "line": "12/25/2026 Card purchase Cedar Ridge Print $90.34"
+ },
+ {
+  "filename": "bankstatement_08.pdf",
+  "doc_type": "bank_statement",
+  "page": 1,
+  "label": "Total Deposits",
+  "value": "$3,774.28",
+  "line": "Total Deposits $3,774.28"
+ },
+ {
+  "filename": "bankstatement_08.pdf",
+  "doc_type": "bank_statement",
+  "page": 3,
+  "label": "02/05/2026 Card purchase Silverline Telecom",
+  "value": "$8.95",
+  "line": "02/05/2026 Card purchase Silverline Telecom $8.95"
+ },
+ {
+  "filename": "bankstatement_08.pdf",
+  "doc_type": "bank_statement",
+  "page": 3,
+  "label": "08/21/2026 Card purchase Copperfield Auto",
+  "value": "$272.57",
+  "line": "08/21/2026 Card purchase Copperfield Auto $272.57"
+ },
+ {
+  "filename": "bankstatement_08.pdf",
+  "doc_type": "bank_statement",
+  "page": 3,
+  "label": "06/03/2026 Card purchase Bluepeak Logistics",
+  "value": "$477.31",
+  "line": "06/03/2026 Card purchase Bluepeak Logistics $477.31"
+ },
+ {
+  "filename": "bankstatement_08.pdf",
+  "doc_type": "bank_statement",
+  "page": 1,
+  "label": "Total Withdrawals",
+  "value": "$3,735.00",
+  "line": "Total Withdrawals $3,735.00"
+ },
+ {
+  "filename": "lease_01.pdf",
+  "doc_type": "lease",
+  "page": 1,
+  "label": "Security Deposit Amount",
+  "value": "$2,030.42",
+  "line": "Security Deposit Amount $2,030.42"
+ },
+ {
+  "filename": "lease_01.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Pet Deposit Amount",
+  "value": "$471.50",
+  "line": "Pet Deposit Amount $471.50"
+ },
+ {
+  "filename": "lease_01.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Rent Due Day Of Month",
+  "value": "1",
+  "line": "Rent Due Day Of Month 1"
+ },
+ {
+  "filename": "lease_01.pdf",
+  "doc_type": "lease",
+  "page": 1,
+  "label": "Lease End Date",
+  "value": "09/01/2027",
+  "line": "Lease End Date 09/01/2027"
+ },
+ {
+  "filename": "lease_01.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Parking Space Number",
+  "value": "P-152",
+  "line": "Parking Space Number P-152"
+ },
+ {
+  "filename": "lease_01.pdf",
+  "doc_type": "lease",
+  "page": 1,
+  "label": "Lease Start Date",
+  "value": "05/24/2026",
+  "line": "Lease Start Date 05/24/2026"
+ },
+ {
+  "filename": "lease_02.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Rent Due Day Of Month",
+  "value": "1",
+  "line": "Rent Due Day Of Month 1"
+ },
+ {
+  "filename": "lease_02.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Late Fee Amount",
+  "value": "$101.06",
+  "line": "Late Fee Amount $101.06"
+ },
+ {
+  "filename": "lease_02.pdf",
+  "doc_type": "lease",
+  "page": 1,
+  "label": "Lease Start Date",
+  "value": "09/10/2026",
+  "line": "Lease Start Date 09/10/2026"
+ },
+ {
+  "filename": "lease_02.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Pet Deposit Amount",
+  "value": "$576.78",
+  "line": "Pet Deposit Amount $576.78"
+ },
+ {
+  "filename": "lease_02.pdf",
+  "doc_type": "lease",
+  "page": 1,
+  "label": "Lease End Date",
+  "value": "03/14/2027",
+  "line": "Lease End Date 03/14/2027"
+ },
+ {
+  "filename": "lease_02.pdf",
+  "doc_type": "lease",
+  "page": 1,
+  "label": "Security Deposit Amount",
+  "value": "$966.96",
+  "line": "Security Deposit Amount $966.96"
+ },
+ {
+  "filename": "lease_03.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Pet Deposit Amount",
+  "value": "$429.92",
+  "line": "Pet Deposit Amount $429.92"
+ },
+ {
+  "filename": "lease_03.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Parking Space Number",
+  "value": "P-121",
+  "line": "Parking Space Number P-121"
+ },
+ {
+  "filename": "lease_03.pdf",
+  "doc_type": "lease",
+  "page": 1,
+  "label": "Lease End Date",
+  "value": "08/24/2027",
+  "line": "Lease End Date 08/24/2027"
+ },
+ {
+  "filename": "lease_03.pdf",
+  "doc_type": "lease",
+  "page": 1,
+  "label": "Lease Start Date",
+  "value": "08/25/2026",
+  "line": "Lease Start Date 08/25/2026"
+ },
+ {
+  "filename": "lease_03.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Late Fee Amount",
+  "value": "$80.74",
+  "line": "Late Fee Amount $80.74"
+ },
+ {
+  "filename": "lease_03.pdf",
+  "doc_type": "lease",
+  "page": 1,
+  "label": "Security Deposit Amount",
+  "value": "$1,881.41",
+  "line": "Security Deposit Amount $1,881.41"
+ },
+ {
+  "filename": "lease_04.pdf",
+  "doc_type": "lease",
+  "page": 1,
+  "label": "Security Deposit Amount",
+  "value": "$1,658.50",
+  "line": "Security Deposit Amount $1,658.50"
+ },
+ {
+  "filename": "lease_04.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Late Fee Amount",
+  "value": "$41.06",
+  "line": "Late Fee Amount $41.06"
+ },
+ {
+  "filename": "lease_04.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Parking Space Number",
+  "value": "P-138",
+  "line": "Parking Space Number P-138"
+ },
+ {
+  "filename": "lease_04.pdf",
+  "doc_type": "lease",
+  "page": 1,
+  "label": "Monthly Rent Amount",
+  "value": "$3,540.31",
+  "line": "Monthly Rent Amount $3,540.31"
+ },
+ {
+  "filename": "lease_04.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Rent Due Day Of Month",
+  "value": "4",
+  "line": "Rent Due Day Of Month 4"
+ },
+ {
+  "filename": "lease_04.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Pet Deposit Amount",
+  "value": "$300.86",
+  "line": "Pet Deposit Amount $300.86"
+ },
+ {
+  "filename": "lease_05.pdf",
+  "doc_type": "lease",
+  "page": 1,
+  "label": "Monthly Rent Amount",
+  "value": "$3,325.29",
+  "line": "Monthly Rent Amount $3,325.29"
+ },
+ {
+  "filename": "lease_05.pdf",
+  "doc_type": "lease",
+  "page": 1,
+  "label": "Security Deposit Amount",
+  "value": "$3,621.78",
+  "line": "Security Deposit Amount $3,621.78"
+ },
+ {
+  "filename": "lease_05.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Parking Space Number",
+  "value": "P-172",
+  "line": "Parking Space Number P-172"
+ },
+ {
+  "filename": "lease_05.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Pet Deposit Amount",
+  "value": "$531.48",
+  "line": "Pet Deposit Amount $531.48"
+ },
+ {
+  "filename": "lease_05.pdf",
+  "doc_type": "lease",
+  "page": 1,
+  "label": "Lease Start Date",
+  "value": "03/17/2026",
+  "line": "Lease Start Date 03/17/2026"
+ },
+ {
+  "filename": "lease_05.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Rent Due Day Of Month",
+  "value": "5",
+  "line": "Rent Due Day Of Month 5"
+ },
+ {
+  "filename": "lease_06.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Late Fee Amount",
+  "value": "$103.68",
+  "line": "Late Fee Amount $103.68"
+ },
+ {
+  "filename": "lease_06.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Parking Space Number",
+  "value": "P-213",
+  "line": "Parking Space Number P-213"
+ },
+ {
+  "filename": "lease_06.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Pet Deposit Amount",
+  "value": "$390.69",
+  "line": "Pet Deposit Amount $390.69"
+ },
+ {
+  "filename": "lease_06.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Rent Due Day Of Month",
+  "value": "5",
+  "line": "Rent Due Day Of Month 5"
+ },
+ {
+  "filename": "lease_06.pdf",
+  "doc_type": "lease",
+  "page": 1,
+  "label": "Monthly Rent Amount",
+  "value": "$2,266.28",
+  "line": "Monthly Rent Amount $2,266.28"
+ },
+ {
+  "filename": "lease_06.pdf",
+  "doc_type": "lease",
+  "page": 1,
+  "label": "Lease End Date",
+  "value": "05/27/2027",
+  "line": "Lease End Date 05/27/2027"
+ },
+ {
+  "filename": "lease_07.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Parking Space Number",
+  "value": "P-144",
+  "line": "Parking Space Number P-144"
+ },
+ {
+  "filename": "lease_07.pdf",
+  "doc_type": "lease",
+  "page": 1,
+  "label": "Monthly Rent Amount",
+  "value": "$2,955.29",
+  "line": "Monthly Rent Amount $2,955.29"
+ },
+ {
+  "filename": "lease_07.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Pet Deposit Amount",
+  "value": "$510.16",
+  "line": "Pet Deposit Amount $510.16"
+ },
+ {
+  "filename": "lease_07.pdf",
+  "doc_type": "lease",
+  "page": 1,
+  "label": "Lease Start Date",
+  "value": "07/17/2026",
+  "line": "Lease Start Date 07/17/2026"
+ },
+ {
+  "filename": "lease_07.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Late Fee Amount",
+  "value": "$131.77",
+  "line": "Late Fee Amount $131.77"
+ },
+ {
+  "filename": "lease_07.pdf",
+  "doc_type": "lease",
+  "page": 1,
+  "label": "Security Deposit Amount",
+  "value": "$3,901.51",
+  "line": "Security Deposit Amount $3,901.51"
+ },
+ {
+  "filename": "lease_08.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Parking Space Number",
+  "value": "P-30",
+  "line": "Parking Space Number P-30"
+ },
+ {
+  "filename": "lease_08.pdf",
+  "doc_type": "lease",
+  "page": 1,
+  "label": "Lease Start Date",
+  "value": "07/16/2026",
+  "line": "Lease Start Date 07/16/2026"
+ },
+ {
+  "filename": "lease_08.pdf",
+  "doc_type": "lease",
+  "page": 1,
+  "label": "Security Deposit Amount",
+  "value": "$2,134.18",
+  "line": "Security Deposit Amount $2,134.18"
+ },
+ {
+  "filename": "lease_08.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Late Fee Amount",
+  "value": "$93.17",
+  "line": "Late Fee Amount $93.17"
+ },
+ {
+  "filename": "lease_08.pdf",
+  "doc_type": "lease",
+  "page": 1,
+  "label": "Monthly Rent Amount",
+  "value": "$2,593.06",
+  "line": "Monthly Rent Amount $2,593.06"
+ },
+ {
+  "filename": "lease_08.pdf",
+  "doc_type": "lease",
+  "page": 2,
+  "label": "Pet Deposit Amount",
+  "value": "$591.83",
+  "line": "Pet Deposit Amount $591.83"
+ },
+ {
+  "filename": "mortgage_01.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Escrow Balance",
+  "value": "$1,275.07",
+  "line": "Escrow Balance $1,275.07"
+ },
+ {
+  "filename": "mortgage_01.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Interest Rate Percent",
+  "value": "2.998%",
+  "line": "Interest Rate Percent 2.998%"
+ },
+ {
+  "filename": "mortgage_01.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Principal Balance",
+  "value": "$435,036.82",
+  "line": "Principal Balance $435,036.82"
+ },
+ {
+  "filename": "mortgage_01.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Loan Number",
+  "value": "6354011527",
+  "line": "Loan Number 6354011527"
+ },
+ {
+  "filename": "mortgage_01.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Monthly Payment Amount",
+  "value": "$4,091.65",
+  "line": "Monthly Payment Amount $4,091.65"
+ },
+ {
+  "filename": "mortgage_01.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Next Payment Due Date",
+  "value": "09/28/2026",
+  "line": "Next Payment Due Date 09/28/2026"
+ },
+ {
+  "filename": "mortgage_02.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Loan Number",
+  "value": "7718621076",
+  "line": "Loan Number 7718621076"
+ },
+ {
+  "filename": "mortgage_02.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Next Payment Due Date",
+  "value": "06/24/2026",
+  "line": "Next Payment Due Date 06/24/2026"
+ },
+ {
+  "filename": "mortgage_02.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Escrow Balance",
+  "value": "$3,786.39",
+  "line": "Escrow Balance $3,786.39"
+ },
+ {
+  "filename": "mortgage_02.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Monthly Payment Amount",
+  "value": "$2,650.40",
+  "line": "Monthly Payment Amount $2,650.40"
+ },
+ {
+  "filename": "mortgage_02.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Principal Balance",
+  "value": "$572,013.64",
+  "line": "Principal Balance $572,013.64"
+ },
+ {
+  "filename": "mortgage_02.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Interest Rate Percent",
+  "value": "2.814%",
+  "line": "Interest Rate Percent 2.814%"
+ },
+ {
+  "filename": "mortgage_03.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Interest Rate Percent",
+  "value": "3.791%",
+  "line": "Interest Rate Percent 3.791%"
+ },
+ {
+  "filename": "mortgage_03.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Loan Number",
+  "value": "8361520299",
+  "line": "Loan Number 8361520299"
+ },
+ {
+  "filename": "mortgage_03.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Escrow Balance",
+  "value": "$5,729.81",
+  "line": "Escrow Balance $5,729.81"
+ },
+ {
+  "filename": "mortgage_03.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Next Payment Due Date",
+  "value": "12/08/2026",
+  "line": "Next Payment Due Date 12/08/2026"
+ },
+ {
+  "filename": "mortgage_03.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Monthly Payment Amount",
+  "value": "$3,964.98",
+  "line": "Monthly Payment Amount $3,964.98"
+ },
+ {
+  "filename": "mortgage_03.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Principal Balance",
+  "value": "$525,163.29",
+  "line": "Principal Balance $525,163.29"
+ },
+ {
+  "filename": "mortgage_04.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Interest Rate Percent",
+  "value": "5.548%",
+  "line": "Interest Rate Percent 5.548%"
+ },
+ {
+  "filename": "mortgage_04.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Principal Balance",
+  "value": "$108,729.32",
+  "line": "Principal Balance $108,729.32"
+ },
+ {
+  "filename": "mortgage_04.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Escrow Balance",
+  "value": "$3,974.98",
+  "line": "Escrow Balance $3,974.98"
+ },
+ {
+  "filename": "mortgage_04.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Loan Number",
+  "value": "9943982864",
+  "line": "Loan Number 9943982864"
+ },
+ {
+  "filename": "mortgage_04.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Monthly Payment Amount",
+  "value": "$2,031.53",
+  "line": "Monthly Payment Amount $2,031.53"
+ },
+ {
+  "filename": "mortgage_04.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Next Payment Due Date",
+  "value": "12/28/2026",
+  "line": "Next Payment Due Date 12/28/2026"
+ },
+ {
+  "filename": "mortgage_05.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Loan Number",
+  "value": "1930399551",
+  "line": "Loan Number 1930399551"
+ },
+ {
+  "filename": "mortgage_05.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Interest Rate Percent",
+  "value": "4.530%",
+  "line": "Interest Rate Percent 4.530%"
+ },
+ {
+  "filename": "mortgage_05.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Escrow Balance",
+  "value": "$3,315.55",
+  "line": "Escrow Balance $3,315.55"
+ },
+ {
+  "filename": "mortgage_05.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Monthly Payment Amount",
+  "value": "$2,700.89",
+  "line": "Monthly Payment Amount $2,700.89"
+ },
+ {
+  "filename": "mortgage_05.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Principal Balance",
+  "value": "$453,554.20",
+  "line": "Principal Balance $453,554.20"
+ },
+ {
+  "filename": "mortgage_05.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Next Payment Due Date",
+  "value": "07/22/2026",
+  "line": "Next Payment Due Date 07/22/2026"
+ },
+ {
+  "filename": "mortgage_06.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Loan Number",
+  "value": "5056547056",
+  "line": "Loan Number 5056547056"
+ },
+ {
+  "filename": "mortgage_06.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Next Payment Due Date",
+  "value": "09/26/2026",
+  "line": "Next Payment Due Date 09/26/2026"
+ },
+ {
+  "filename": "mortgage_06.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Interest Rate Percent",
+  "value": "5.516%",
+  "line": "Interest Rate Percent 5.516%"
+ },
+ {
+  "filename": "mortgage_06.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Principal Balance",
+  "value": "$346,287.43",
+  "line": "Principal Balance $346,287.43"
+ },
+ {
+  "filename": "mortgage_06.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Escrow Balance",
+  "value": "$6,127.51",
+  "line": "Escrow Balance $6,127.51"
+ },
+ {
+  "filename": "mortgage_06.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Monthly Payment Amount",
+  "value": "$2,046.45",
+  "line": "Monthly Payment Amount $2,046.45"
+ },
+ {
+  "filename": "mortgage_07.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Interest Rate Percent",
+  "value": "3.016%",
+  "line": "Interest Rate Percent 3.016%"
+ },
+ {
+  "filename": "mortgage_07.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Principal Balance",
+  "value": "$386,836.68",
+  "line": "Principal Balance $386,836.68"
+ },
+ {
+  "filename": "mortgage_07.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Loan Number",
+  "value": "0330132059",
+  "line": "Loan Number 0330132059"
+ },
+ {
+  "filename": "mortgage_07.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Monthly Payment Amount",
+  "value": "$2,913.05",
+  "line": "Monthly Payment Amount $2,913.05"
+ },
+ {
+  "filename": "mortgage_07.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Escrow Balance",
+  "value": "$4,520.17",
+  "line": "Escrow Balance $4,520.17"
+ },
+ {
+  "filename": "mortgage_07.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Next Payment Due Date",
+  "value": "10/02/2026",
+  "line": "Next Payment Due Date 10/02/2026"
+ },
+ {
+  "filename": "mortgage_08.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Interest Rate Percent",
+  "value": "5.284%",
+  "line": "Interest Rate Percent 5.284%"
+ },
+ {
+  "filename": "mortgage_08.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Principal Balance",
+  "value": "$597,242.48",
+  "line": "Principal Balance $597,242.48"
+ },
+ {
+  "filename": "mortgage_08.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Next Payment Due Date",
+  "value": "01/14/2026",
+  "line": "Next Payment Due Date 01/14/2026"
+ },
+ {
+  "filename": "mortgage_08.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Escrow Balance",
+  "value": "$5,941.67",
+  "line": "Escrow Balance $5,941.67"
+ },
+ {
+  "filename": "mortgage_08.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Loan Number",
+  "value": "1960278046",
+  "line": "Loan Number 1960278046"
+ },
+ {
+  "filename": "mortgage_08.pdf",
+  "doc_type": "mortgage_statement",
+  "page": 1,
+  "label": "Monthly Payment Amount",
+  "value": "$2,620.63",
+  "line": "Monthly Payment Amount $2,620.63"
+ }
+]

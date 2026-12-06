@@ -118,6 +118,13 @@ async def lifespan(app: FastAPI):
     from app.services import scheduler
     scheduler.start()
 
+    # Watch folders keep watching across restarts
+    try:
+        from app.api.watch_folders import get_watcher_service
+        await get_watcher_service().resume_all()
+    except Exception as e:
+        logger.warning(f"Watch folders not resumed: {e}")
+
     configure_tesseract()
 
     # DB check

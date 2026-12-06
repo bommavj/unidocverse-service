@@ -108,34 +108,32 @@ class Form1099Extractor(BaseExtractor):
             # Still need to determine the base variant
             pass
 
-        if '1099-NEC' in text_upper or 'NONEMPLOYEE COMPENSATION' in text_upper:
-            return '1099-NEC'
-        elif '1099-MISC' in text_upper or 'MISCELLANEOUS' in text_upper:
-            return '1099-MISC'
-        elif '1099-INT' in text_upper or 'INTEREST INCOME' in text_upper:
-            return '1099-INT'
-        elif '1099-DIV' in text_upper or 'DIVIDENDS' in text_upper:
-            return '1099-DIV'
-        elif '1099-B' in text_upper or 'PROCEEDS FROM BROKER' in text_upper:
-            return '1099-B'
-        elif '1099-K' in text_upper or 'PAYMENT CARD' in text_upper:
-            return '1099-K'
-        elif '1099-R' in text_upper or 'DISTRIBUTIONS FROM PENSIONS' in text_upper:
-            return '1099-R'
-        elif '1099-G' in text_upper or 'CERTAIN GOVERNMENT PAYMENTS' in text_upper:
-            return '1099-G'
-        elif '1099-S' in text_upper or 'REAL ESTATE TRANSACTIONS' in text_upper:
-            return '1099-S'
-        elif '1099-C' in text_upper or 'CANCELLATION OF DEBT' in text_upper:
-            return '1099-C'
-        elif '1099-A' in text_upper or 'ACQUISITION OR ABANDONMENT' in text_upper:
-            return '1099-A'
-        elif '1099-Q' in text_upper or 'QUALIFIED EDUCATION' in text_upper:
-            return '1099-Q'
-        elif '1099-SA' in text_upper or 'HSA, ARCHER MSA' in text_upper:
-            return '1099-SA'
-        else:
-            return '1099-MISC'  # Default fallback
+        # The form code wins over title words: "1099-SA" must not read as "1099-S", and a
+        # 1099-B composite also mentions dividends and interest. Take the first whole code printed.
+        known = ('NEC', 'MISC', 'INT', 'DIV', 'B', 'K', 'R', 'G', 'SA', 'S', 'C', 'A', 'Q', 'DA')
+        for m in re.finditer(r'\b1099-([A-Z]{1,4})\b', text_upper):
+            if m.group(1) in known:
+                return f'1099-{m.group(1)}'
+
+        titles = [
+            ('1099-NEC', 'NONEMPLOYEE COMPENSATION'),
+            ('1099-SA', 'HSA, ARCHER MSA'),
+            ('1099-B', 'PROCEEDS FROM BROKER'),
+            ('1099-K', 'PAYMENT CARD'),
+            ('1099-R', 'DISTRIBUTIONS FROM PENSIONS'),
+            ('1099-G', 'CERTAIN GOVERNMENT PAYMENTS'),
+            ('1099-S', 'REAL ESTATE TRANSACTIONS'),
+            ('1099-C', 'CANCELLATION OF DEBT'),
+            ('1099-A', 'ACQUISITION OR ABANDONMENT'),
+            ('1099-Q', 'QUALIFIED EDUCATION'),
+            ('1099-DIV', 'DIVIDENDS AND DISTRIBUTIONS'),
+            ('1099-INT', 'INTEREST INCOME'),
+            ('1099-MISC', 'MISCELLANEOUS'),
+        ]
+        for variant, title in titles:
+            if title in text_upper:
+                return variant
+        return '1099-MISC'  # Default fallback
 
     def _extract_tax_year(self, text: str) -> Optional[int]:
         """Extract tax year"""

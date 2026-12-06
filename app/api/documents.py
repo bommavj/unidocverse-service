@@ -1,5 +1,6 @@
 import contextvars
 import base64
+import uuid
 import io
 import json
 import logging
@@ -47,7 +48,7 @@ def _decode_cursor(cursor: str):
     """Return (created_at_str, doc_id) or raise ValueError."""
     raw = base64.urlsafe_b64decode(cursor.encode()).decode()
     ts, doc_id = raw.rsplit("|", 1)
-    return ts, int(doc_id)
+    return ts, str(uuid.UUID(doc_id))  # ids are UUIDs
 
 
 @router.get("")
@@ -98,7 +99,7 @@ async def get_documents(
     total_count = query.count()
 
     # Get documents
-    documents = query.order_by(Document.created_at.desc()) \
+    documents = query.order_by(Document.created_at.desc(), Document.id.desc()) \
         .offset(skip) \
         .limit(limit) \
         .all()

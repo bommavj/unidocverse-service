@@ -1048,6 +1048,27 @@ def _semantic_retrieve(question: str, doc_type_filter: str, top_k: int) -> list:
             """), params).fetchall()
 
             logger.info(f"🔍 RAG[B-semantic]: {len(rows)} docs for '{question[:60]}'")
+
+            # Names in the question ("Harbor Logistics") decide which document is meant; one
+            # embedding per document does not weigh them, so filename matches rank first.
+            names = [w for w in re.findall(r"\b[A-Z][a-zA-Z&\-]{2,}", question)
+                     if w.lower() not in ("when", "what", "which", "who", "how", "where", "does", "show",
+                                          "find", "tell", "give", "list", "compare", "hey", "bomma")]
+            named = []
+            if names:
+                like = " AND ".join(f"filename ILIKE :n{i}" for i in range(len(names)))
+                named = db.execute(text(f"""
+                    SELECT id, filename, doc_type, summary, raw_text, 0.98::float AS similarity
+                    FROM documents
+                    WHERE status = 'completed' AND tenant_id = :tenant_id {where_dt} AND {like}
+                    ORDER BY embedding <=> CAST(:vec AS vector) NULLS LAST LIMIT :top_k
+                """), {"tenant_id": tenant_id, "top_k": top_k, "vec": str(query_vector), **({"dt": doc_type_filter} if doc_type_filter else {}),
+                       **{f"n{i}": f"%{n}%" for i, n in enumerate(names)}}).fetchall()
+                if named:
+                    logger.info(f"🔍 RAG[B-names {names}]: {len(named)} docs")
+            seen = {str(r.id) for r in named}
+            rows = (list(named) + [r for r in rows if str(r.id) not in seen])[:top_k]
+
             if rows:
                 return [{"id": str(r.id), "filename": r.filename, "doc_type": r.doc_type,
                          "summary": r.summary, "raw_text": r.raw_text,

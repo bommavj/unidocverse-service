@@ -426,6 +426,7 @@ def send_adhoc_reminder(
         carrier       = payload.carrier_name,
         expiry_date   = payload.expiry_date,
         days          = payload.days_until_expiry,
+        agent_name    = cfg.get("agent_name") or cfg.get("smtp_from_name") or "Your Agent",
     )
 
     ok = sender.send(payload.client_email, subject, html)

@@ -1,0 +1,755 @@
+[
+ {
+  "form": "fw2",
+  "doc_type": "w2",
+  "payer": "Golden State Bank",
+  "recipient": "Elena Petrova",
+  "boxes": {
+   "1": 96.58,
+   "2": 884.52,
+   "3": 516.24,
+   "4": 131120.2,
+   "5": 381.94,
+   "6": 552.28
+  },
+  "file": "fw2_clean.pdf",
+  "variant": "clean"
+ },
+ {
+  "form": "fw2",
+  "doc_type": "w2",
+  "payer": "Golden State Bank",
+  "recipient": "Elena Petrova",
+  "boxes": {
+   "1": 96.58,
+   "2": 884.52,
+   "3": 516.24,
+   "4": 131120.2,
+   "5": 381.94,
+   "6": 552.28
+  },
+  "file": "fw2_scan.pdf",
+  "variant": "scan"
+ },
+ {
+  "form": "fw2",
+  "doc_type": "w2",
+  "payer": "Golden State Bank",
+  "recipient": "Elena Petrova",
+  "boxes": {
+   "1": 96.58,
+   "2": 884.52,
+   "3": 516.24,
+   "4": 131120.2,
+   "5": 381.94,
+   "6": 552.28
+  },
+  "file": "fw2_photo.pdf",
+  "variant": "photo"
+ },
+ {
+  "form": "f1099int",
+  "doc_type": "form_1099_int",
+  "payer": "Northgate Mortgage Co",
+  "recipient": "Sam Patel",
+  "boxes": {
+   "1": 21514.49,
+   "4": 13701.83,
+   "3": 899.76,
+   "13": 62062.25,
+   "5": 147362.75,
+   "6": 511.16
+  },
+  "file": "f1099int_clean.pdf",
+  "variant": "clean"
+ },
+ {
+  "form": "f1099int",
+  "doc_type": "form_1099_int",
+  "payer": "Northgate Mortgage Co",
+  "recipient": "Sam Patel",
+  "boxes": {
+   "1": 21514.49,
+   "4": 13701.83,
+   "3": 899.76,
+   "13": 62062.25,
+   "5": 147362.75,
+   "6": 511.16
+  },
+  "file": "f1099int_scan.pdf",
+  "variant": "scan"
+ },
+ {
+  "form": "f1099int",
+  "doc_type": "form_1099_int",
+  "payer": "Northgate Mortgage Co",
+  "recipient": "Sam Patel",
+  "boxes": {
+   "1": 21514.49,
+   "4": 13701.83,
+   "3": 899.76,
+   "13": 62062.25,
+   "5": 147362.75,
+   "6": 511.16
+  },
+  "file": "f1099int_photo.pdf",
+  "variant": "photo"
+ },
+ {
+  "form": "f1099div",
+  "doc_type": "form_1099_div",
+  "payer": "Summit Health Plans",
+  "recipient": "Priya Shah",
+  "boxes": {
+   "1a": 67536.31,
+   "1b": 109850.29,
+   "4": 143890.13,
+   "2f": 35462.81,
+   "13": 67567.85,
+   "3": 728.88
+  },
+  "file": "f1099div_clean.pdf",
+  "variant": "clean"
+ },
+ {
+  "form": "f1099div",
+  "doc_type": "form_1099_div",
+  "payer": "Summit Health Plans",
+  "recipient": "Priya Shah",
+  "boxes": {
+   "1a": 67536.31,
+   "1b": 109850.29,
+   "4": 143890.13,
+   "2f": 35462.81,
+   "13": 67567.85,
+   "3": 728.88
+  },
+  "file": "f1099div_scan.pdf",
+  "variant": "scan"
+ },
+ {
+  "form": "f1099div",
+  "doc_type": "form_1099_div",
+  "payer": "Summit Health Plans",
+  "recipient": "Priya Shah",
+  "boxes": {
+   "1a": 67536.31,
+   "1b": 109850.29,
+   "4": 143890.13,
+   "2f": 35462.81,
+   "13": 67567.85,
+   "3": 728.88
+  },
+  "file": "f1099div_photo.pdf",
+  "variant": "photo"
+ },
+ {
+  "form": "f1099b",
+  "doc_type": "form_1099_b",
+  "payer": "Riverbend University",
+  "recipient": "Sam Patel",
+  "boxes": {
+   "1d": 58596.51,
+   "1e": 70108.78,
+   "4": 119333.63,
+   "1f": 72323.57,
+   "8": 91.57,
+   "1g": 15157.05
+  },
+  "file": "f1099b_clean.pdf",
+  "variant": "clean"
+ },
+ {
+  "form": "f1099b",
+  "doc_type": "form_1099_b",
+  "payer": "Riverbend University",
+  "recipient": "Sam Patel",
+  "boxes": {
+   "1d": 58596.51,
+   "1e": 70108.78,
+   "4": 119333.63,
+   "1f": 72323.57,
+   "8": 91.57,
+   "1g": 15157.05
+  },
+  "file": "f1099b_scan.pdf",
+  "variant": "scan"
+ },
+ {
+  "form": "f1099b",
+  "doc_type": "form_1099_b",
+  "payer": "Riverbend University",
+  "recipient": "Sam Patel",
+  "boxes": {
+   "1d": 58596.51,
+   "1e": 70108.78,
+   "4": 119333.63,
+   "1f": 72323.57,
+   "8": 91.57,
+   "1g": 15157.05
+  },
+  "file": "f1099b_photo.pdf",
+  "variant": "photo"
+ },
+ {
+  "form": "f1099nec",
+  "doc_type": "form_1099_nec",
+  "payer": "Summit Health Plans",
+  "recipient": "Marcus Lee",
+  "boxes": {
+   "4": 155912.23,
+   "1c": 144373.54,
+   "3": 16776.49,
+   "1b": 23593.15,
+   "1a": 149114.93,
+   "1d": 14001.58
+  },
+  "file": "f1099nec_clean.pdf",
+  "variant": "clean"
+ },
+ {
+  "form": "f1099nec",
+  "doc_type": "form_1099_nec",
+  "payer": "Summit Health Plans",
+  "recipient": "Marcus Lee",
+  "boxes": {
+   "4": 155912.23,
+   "1c": 144373.54,
+   "3": 16776.49,
+   "1b": 23593.15,
+   "1a": 149114.93,
+   "1d": 14001.58
+  },
+  "file": "f1099nec_scan.pdf",
+  "variant": "scan"
+ },
+ {
+  "form": "f1099nec",
+  "doc_type": "form_1099_nec",
+  "payer": "Summit Health Plans",
+  "recipient": "Marcus Lee",
+  "boxes": {
+   "4": 155912.23,
+   "1c": 144373.54,
+   "3": 16776.49,
+   "1b": 23593.15,
+   "1a": 149114.93,
+   "1d": 14001.58
+  },
+  "file": "f1099nec_photo.pdf",
+  "variant": "photo"
+ },
+ {
+  "form": "f1099k",
+  "doc_type": "form_1099_k",
+  "payer": "Riverbend University",
+  "recipient": "Jordan Rivera",
+  "boxes": {
+   "1a": 75326.57,
+   "4": 324.59,
+   "5k": 60775.12,
+   "5a": 468.59,
+   "1c": 39704.52,
+   "1d": 4451.73
+  },
+  "file": "f1099k_clean.pdf",
+  "variant": "clean"
+ },
+ {
+  "form": "f1099k",
+  "doc_type": "form_1099_k",
+  "payer": "Riverbend University",
+  "recipient": "Jordan Rivera",
+  "boxes": {
+   "1a": 75326.57,
+   "4": 324.59,
+   "5k": 60775.12,
+   "5a": 468.59,
+   "1c": 39704.52,
+   "1d": 4451.73
+  },
+  "file": "f1099k_scan.pdf",
+  "variant": "scan"
+ },
+ {
+  "form": "f1099k",
+  "doc_type": "form_1099_k",
+  "payer": "Riverbend University",
+  "recipient": "Jordan Rivera",
+  "boxes": {
+   "1a": 75326.57,
+   "4": 324.59,
+   "5k": 60775.12,
+   "5a": 468.59,
+   "1c": 39704.52,
+   "1d": 4451.73
+  },
+  "file": "f1099k_photo.pdf",
+  "variant": "photo"
+ },
+ {
+  "form": "f1099r",
+  "doc_type": "form_1099_r",
+  "payer": "Delta Retirement Trust",
+  "recipient": "Marcus Lee",
+  "boxes": {
+   "1": 9373.99,
+   "2a": 746.92,
+   "4": 832.52,
+   "8a": 457.0,
+   "19": 126553.8,
+   "7d": 172.53
+  },
+  "file": "f1099r_clean.pdf",
+  "variant": "clean"
+ },
+ {
+  "form": "f1099r",
+  "doc_type": "form_1099_r",
+  "payer": "Delta Retirement Trust",
+  "recipient": "Marcus Lee",
+  "boxes": {
+   "1": 9373.99,
+   "2a": 746.92,
+   "4": 832.52,
+   "8a": 457.0,
+   "19": 126553.8,
+   "7d": 172.53
+  },
+  "file": "f1099r_scan.pdf",
+  "variant": "scan"
+ },
+ {
+  "form": "f1099r",
+  "doc_type": "form_1099_r",
+  "payer": "Delta Retirement Trust",
+  "recipient": "Marcus Lee",
+  "boxes": {
+   "1": 9373.99,
+   "2a": 746.92,
+   "4": 832.52,
+   "8a": 457.0,
+   "19": 126553.8,
+   "7d": 172.53
+  },
+  "file": "f1099r_photo.pdf",
+  "variant": "photo"
+ },
+ {
+  "form": "f1099g",
+  "doc_type": "form_1099_g",
+  "payer": "Riverbend University",
+  "recipient": "Marcus Lee",
+  "boxes": {
+   "1": 68.7,
+   "4": 23581.68,
+   "5": 101224.26,
+   "7": 87972.72,
+   "10": 10454.22,
+   "9": 150.26
+  },
+  "file": "f1099g_clean.pdf",
+  "variant": "clean"
+ },
+ {
+  "form": "f1099g",
+  "doc_type": "form_1099_g",
+  "payer": "Riverbend University",
+  "recipient": "Marcus Lee",
+  "boxes": {
+   "1": 68.7,
+   "4": 23581.68,
+   "5": 101224.26,
+   "7": 87972.72,
+   "10": 10454.22,
+   "9": 150.26
+  },
+  "file": "f1099g_scan.pdf",
+  "variant": "scan"
+ },
+ {
+  "form": "f1099g",
+  "doc_type": "form_1099_g",
+  "payer": "Riverbend University",
+  "recipient": "Marcus Lee",
+  "boxes": {
+   "1": 68.7,
+   "4": 23581.68,
+   "5": 101224.26,
+   "7": 87972.72,
+   "10": 10454.22,
+   "9": 150.26
+  },
+  "file": "f1099g_photo.pdf",
+  "variant": "photo"
+ },
+ {
+  "form": "f1099sa",
+  "doc_type": "form_1099_sa",
+  "payer": "Northgate Mortgage Co",
+  "recipient": "Priya Shah",
+  "boxes": {
+   "1": 872.18,
+   "2": 30698.36
+  },
+  "file": "f1099sa_clean.pdf",
+  "variant": "clean"
+ },
+ {
+  "form": "f1099sa",
+  "doc_type": "form_1099_sa",
+  "payer": "Northgate Mortgage Co",
+  "recipient": "Priya Shah",
+  "boxes": {
+   "1": 872.18,
+   "2": 30698.36
+  },
+  "file": "f1099sa_scan.pdf",
+  "variant": "scan"
+ },
+ {
+  "form": "f1099sa",
+  "doc_type": "form_1099_sa",
+  "payer": "Northgate Mortgage Co",
+  "recipient": "Priya Shah",
+  "boxes": {
+   "1": 872.18,
+   "2": 30698.36
+  },
+  "file": "f1099sa_photo.pdf",
+  "variant": "photo"
+ },
+ {
+  "form": "f1098",
+  "doc_type": "form_1098",
+  "payer": "Delta Retirement Trust",
+  "recipient": "Priya Shah",
+  "boxes": {
+   "1": 38597.86,
+   "2": 8574.65,
+   "10": 754.0,
+   "11": 144199.1,
+   "5": 121305.74,
+   "6": 3712.64
+  },
+  "file": "f1098_clean.pdf",
+  "variant": "clean"
+ },
+ {
+  "form": "f1098",
+  "doc_type": "form_1098",
+  "payer": "Delta Retirement Trust",
+  "recipient": "Priya Shah",
+  "boxes": {
+   "1": 38597.86,
+   "2": 8574.65,
+   "10": 754.0,
+   "11": 144199.1,
+   "5": 121305.74,
+   "6": 3712.64
+  },
+  "file": "f1098_scan.pdf",
+  "variant": "scan"
+ },
+ {
+  "form": "f1098",
+  "doc_type": "form_1098",
+  "payer": "Delta Retirement Trust",
+  "recipient": "Priya Shah",
+  "boxes": {
+   "1": 38597.86,
+   "2": 8574.65,
+   "10": 754.0,
+   "11": 144199.1,
+   "5": 121305.74,
+   "6": 3712.64
+  },
+  "file": "f1098_photo.pdf",
+  "variant": "photo"
+ },
+ {
+  "form": "f1098t",
+  "doc_type": "form_1098_t",
+  "payer": "Riverbend University",
+  "recipient": "Priya Shah",
+  "boxes": {
+   "1": 17438.82,
+   "5": 724.73,
+   "4": 1859.25,
+   "10": 73.85,
+   "6": 134888.5
+  },
+  "file": "f1098t_clean.pdf",
+  "variant": "clean"
+ },
+ {
+  "form": "f1098t",
+  "doc_type": "form_1098_t",
+  "payer": "Riverbend University",
+  "recipient": "Priya Shah",
+  "boxes": {
+   "1": 17438.82,
+   "5": 724.73,
+   "4": 1859.25,
+   "10": 73.85,
+   "6": 134888.5
+  },
+  "file": "f1098t_scan.pdf",
+  "variant": "scan"
+ },
+ {
+  "form": "f1098t",
+  "doc_type": "form_1098_t",
+  "payer": "Riverbend University",
+  "recipient": "Priya Shah",
+  "boxes": {
+   "1": 17438.82,
+   "5": 724.73,
+   "4": 1859.25,
+   "10": 73.85,
+   "6": 134888.5
+  },
+  "file": "f1098t_photo.pdf",
+  "variant": "photo"
+ },
+ {
+  "form": "f1098e",
+  "doc_type": "form_1098_e",
+  "payer": "Golden State Bank",
+  "recipient": "Marcus Lee",
+  "boxes": {
+   "1": 14378.29
+  },
+  "file": "f1098e_clean.pdf",
+  "variant": "clean"
+ },
+ {
+  "form": "f1098e",
+  "doc_type": "form_1098_e",
+  "payer": "Golden State Bank",
+  "recipient": "Marcus Lee",
+  "boxes": {
+   "1": 14378.29
+  },
+  "file": "f1098e_scan.pdf",
+  "variant": "scan"
+ },
+ {
+  "form": "f1098e",
+  "doc_type": "form_1098_e",
+  "payer": "Golden State Bank",
+  "recipient": "Marcus Lee",
+  "boxes": {
+   "1": 14378.29
+  },
+  "file": "f1098e_photo.pdf",
+  "variant": "photo"
+ },
+ {
+  "form": "f1095a",
+  "doc_type": "form_1095",
+  "payer": "Bayline Payments Inc",
+  "recipient": "Elena Petrova",
+  "boxes": {
+   "8": 785.73,
+   "1": 125443.73,
+   "5": 73.66,
+   "13": 8886.23
+  },
+  "file": "f1095a_clean.pdf",
+  "variant": "clean"
+ },
+ {
+  "form": "f1095a",
+  "doc_type": "form_1095",
+  "payer": "Bayline Payments Inc",
+  "recipient": "Elena Petrova",
+  "boxes": {
+   "8": 785.73,
+   "1": 125443.73,
+   "5": 73.66,
+   "13": 8886.23
+  },
+  "file": "f1095a_scan.pdf",
+  "variant": "scan"
+ },
+ {
+  "form": "f1095a",
+  "doc_type": "form_1095",
+  "payer": "Bayline Payments Inc",
+  "recipient": "Elena Petrova",
+  "boxes": {
+   "8": 785.73,
+   "1": 125443.73,
+   "5": 73.66,
+   "13": 8886.23
+  },
+  "file": "f1095a_photo.pdf",
+  "variant": "photo"
+ },
+ {
+  "form": "f1095c",
+  "doc_type": "form_1095",
+  "payer": "Golden State Bank",
+  "recipient": "Elena Petrova",
+  "boxes": {
+   "11": 60740.0,
+   "4": 19188.45
+  },
+  "file": "f1095c_clean.pdf",
+  "variant": "clean"
+ },
+ {
+  "form": "f1095c",
+  "doc_type": "form_1095",
+  "payer": "Golden State Bank",
+  "recipient": "Elena Petrova",
+  "boxes": {
+   "11": 60740.0,
+   "4": 19188.45
+  },
+  "file": "f1095c_scan.pdf",
+  "variant": "scan"
+ },
+ {
+  "form": "f1095c",
+  "doc_type": "form_1095",
+  "payer": "Golden State Bank",
+  "recipient": "Elena Petrova",
+  "boxes": {
+   "11": 60740.0,
+   "4": 19188.45
+  },
+  "file": "f1095c_photo.pdf",
+  "variant": "photo"
+ },
+ {
+  "form": "f5498sa",
+  "doc_type": "form_5498_sa",
+  "payer": "Bayline Payments Inc",
+  "recipient": "Jordan Rivera",
+  "boxes": {
+   "5": 14008.89,
+   "4": 103991.42,
+   "3": 5746.14
+  },
+  "file": "f5498sa_clean.pdf",
+  "variant": "clean"
+ },
+ {
+  "form": "f5498sa",
+  "doc_type": "form_5498_sa",
+  "payer": "Bayline Payments Inc",
+  "recipient": "Jordan Rivera",
+  "boxes": {
+   "5": 14008.89,
+   "4": 103991.42,
+   "3": 5746.14
+  },
+  "file": "f5498sa_scan.pdf",
+  "variant": "scan"
+ },
+ {
+  "form": "f5498sa",
+  "doc_type": "form_5498_sa",
+  "payer": "Bayline Payments Inc",
+  "recipient": "Jordan Rivera",
+  "boxes": {
+   "5": 14008.89,
+   "4": 103991.42,
+   "3": 5746.14
+  },
+  "file": "f5498sa_photo.pdf",
+  "variant": "photo"
+ },
+ {
+  "form": "f1065sk1",
+  "doc_type": "schedule_k1",
+  "payer": "Pacific Ridge Brokerage",
+  "recipient": "Elena Petrova",
+  "boxes": {
+   "1": 765.52,
+   "5": 553.31,
+   "6a": 133.25,
+   "3": 90092.44,
+   "19": 9341.68,
+   "6c": 26655.46
+  },
+  "file": "f1065sk1_clean.pdf",
+  "variant": "clean"
+ },
+ {
+  "form": "f1065sk1",
+  "doc_type": "schedule_k1",
+  "payer": "Pacific Ridge Brokerage",
+  "recipient": "Elena Petrova",
+  "boxes": {
+   "1": 765.52,
+   "5": 553.31,
+   "6a": 133.25,
+   "3": 90092.44,
+   "19": 9341.68,
+   "6c": 26655.46
+  },
+  "file": "f1065sk1_scan.pdf",
+  "variant": "scan"
+ },
+ {
+  "form": "f1065sk1",
+  "doc_type": "schedule_k1",
+  "payer": "Pacific Ridge Brokerage",
+  "recipient": "Elena Petrova",
+  "boxes": {
+   "1": 765.52,
+   "5": 553.31,
+   "6a": 133.25,
+   "3": 90092.44,
+   "19": 9341.68,
+   "6c": 26655.46
+  },
+  "file": "f1065sk1_photo.pdf",
+  "variant": "photo"
+ },
+ {
+  "form": "ssa1099",
+  "doc_type": "form_ssa_1099",
+  "payer": "Social Security Administration",
+  "recipient": "Marcus Lee",
+  "boxes": {
+   "3": 34521.32,
+   "4": 535.75,
+   "5": 33985.57,
+   "6": 1192.67
+  },
+  "file": "ssa1099_clean.pdf",
+  "variant": "clean"
+ },
+ {
+  "form": "ssa1099",
+  "doc_type": "form_ssa_1099",
+  "payer": "Social Security Administration",
+  "recipient": "Marcus Lee",
+  "boxes": {
+   "3": 34521.32,
+   "4": 535.75,
+   "5": 33985.57,
+   "6": 1192.67
+  },
+  "file": "ssa1099_scan.pdf",
+  "variant": "scan"
+ },
+ {
+  "form": "ssa1099",
+  "doc_type": "form_ssa_1099",
+  "payer": "Social Security Administration",
+  "recipient": "Marcus Lee",
+  "boxes": {
+   "3": 34521.32,
+   "4": 535.75,
+   "5": 33985.57,
+   "6": 1192.67
+  },
+  "file": "ssa1099_photo.pdf",
+  "variant": "photo"
+ }
+]

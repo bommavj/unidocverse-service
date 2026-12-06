@@ -148,9 +148,9 @@ def _persist_active_model(name: str) -> None:
         with engine.connect() as conn:
             conn.execute(
                 text("""
-                    INSERT INTO settings (key, value)
-                    VALUES ('active_model', :val)
-                    ON CONFLICT (key) DO UPDATE SET value = :val
+                    INSERT INTO settings (tenant_id, key, value)
+                    VALUES ('00000000-0000-0000-0000-000000000001', 'active_model', :val)
+                    ON CONFLICT (tenant_id, key) DO UPDATE SET value = :val
                 """),
                 {"val": name}
             )
