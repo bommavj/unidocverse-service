@@ -200,19 +200,17 @@ Page-by-page traversal uses `ORDER BY page_number ASC` (not cosine similarity) â
 
 ## MCP server
 
-The service exposes a full MCP server with 30+ tools covering all document verticals. Plug it into Claude Desktop or any MCP-compatible client:
+The service exposes a full MCP server with 67 tools covering all document verticals. Plug it into Claude Desktop or any MCP-compatible client:
 
 ```json
 {
   "mcpServers": {
-    "unidocverse": {
-      "command": "python",
-      "args": ["-m", "app.mcp_server"],
-      "env": { "API_BASE_URL": "http://localhost:8000" }
-    }
+    "unidocverse": { "url": "http://localhost:7979/mcp" }
   }
 }
 ```
+
+The service listens on port 7979; the MCP endpoint is Streamable HTTP at `/mcp` (legacy SSE at `/mcp/sse`).
 
 ---
 
