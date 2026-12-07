@@ -28,7 +28,49 @@ from app.core.guardrails import (
 logger = logging.getLogger(__name__)
 
 # Internal base URL — same process, loopback is fine
-_BASE = "http://localhost:7979"
+import contextvars
+import os
+
+_BASE = os.getenv("API_BASE_URL", "http://localhost:7979")
+
+# The MCP client's own credentials ("Authorization: Bearer <API token>" from Settings → API tokens).
+# Set per request by McpAuthMiddleware and forwarded on every internal call, so a tool can only see
+# and do what that user can. UNIDOCVERSE_API_TOKEN is the fallback for clients that cannot send headers.
+mcp_auth: contextvars.ContextVar[str] = contextvars.ContextVar("mcp_auth", default="")
+
+
+def _client_auth() -> str:
+    """Authorization header of the HTTP request that carried this tool call, if any."""
+    try:
+        req = mcp.get_context().request_context.request
+        return (req.headers.get("authorization") or "") if req is not None else ""
+    except Exception:
+        return ""
+
+
+def _auth_headers() -> Dict[str, str]:
+    tok = _client_auth() or mcp_auth.get() or os.getenv("UNIDOCVERSE_API_TOKEN", "")
+    if tok and not tok.lower().startswith("bearer "):
+        tok = f"Bearer {tok}"
+    return {"Authorization": tok} if tok else {}
+
+
+class McpAuthMiddleware:
+    """ASGI middleware: remembers the Authorization header of /mcp requests for the tools to forward."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] == "http" and scope.get("path", "").startswith("/mcp"):
+            auth = dict(scope.get("headers") or []).get(b"authorization", b"").decode()
+            token = mcp_auth.set(auth)
+            try:
+                await self.app(scope, receive, send)
+            finally:
+                mcp_auth.reset(token)
+            return
+        await self.app(scope, receive, send)
 
 # ── Settings store ────────────────────────────────────────────────────────────
 _SETTINGS_PATH = Path(__file__).parent / "mcp_settings.json"
@@ -57,10 +99,13 @@ def hitl_enabled() -> bool:
 
 def _get(path: str, params: Dict = None, session_id: str = "") -> Any:
     try:
-        r = httpx.get(f"{_BASE}{path}", params=params, timeout=30)
+        r = httpx.get(f"{_BASE}{path}", params=params, headers=_auth_headers(), timeout=30)
         r.raise_for_status()
         return _safe(r.json(), session_id)
     except httpx.HTTPStatusError as e:
+        if e.response.status_code == 401:
+            return {"error": "Not signed in to UniDocVerse. Create an API token in Settings and add it to your MCP "
+                             "client as the header  Authorization: Bearer <token>.", "status": 401}
         return {"error": str(e), "status": e.response.status_code}
     except Exception as e:
         return {"error": str(e)}
@@ -68,10 +113,13 @@ def _get(path: str, params: Dict = None, session_id: str = "") -> Any:
 
 def _post(path: str, body: Dict = None, session_id: str = "") -> Any:
     try:
-        r = httpx.post(f"{_BASE}{path}", json=body or {}, timeout=30)
+        r = httpx.post(f"{_BASE}{path}", json=body or {}, headers=_auth_headers(), timeout=30)
         r.raise_for_status()
         return _safe(r.json(), session_id)
     except httpx.HTTPStatusError as e:
+        if e.response.status_code == 401:
+            return {"error": "Not signed in to UniDocVerse. Create an API token in Settings and add it to your MCP "
+                             "client as the header  Authorization: Bearer <token>.", "status": 401}
         return {"error": str(e), "status": e.response.status_code}
     except Exception as e:
         return {"error": str(e)}
@@ -79,7 +127,7 @@ def _post(path: str, body: Dict = None, session_id: str = "") -> Any:
 
 def _put(path: str, body: Dict = None, session_id: str = "") -> Any:
     try:
-        r = httpx.put(f"{_BASE}{path}", json=body or {}, timeout=30)
+        r = httpx.put(f"{_BASE}{path}", json=body or {}, headers=_auth_headers(), timeout=30)
         r.raise_for_status()
         return _safe(r.json(), session_id)
     except Exception as e:
@@ -88,7 +136,7 @@ def _put(path: str, body: Dict = None, session_id: str = "") -> Any:
 
 def _patch(path: str, body: Dict = None, session_id: str = "") -> Any:
     try:
-        r = httpx.patch(f"{_BASE}{path}", json=body or {}, timeout=30)
+        r = httpx.patch(f"{_BASE}{path}", json=body or {}, headers=_auth_headers(), timeout=30)
         r.raise_for_status()
         return _safe(r.json(), session_id)
     except Exception as e:
@@ -97,7 +145,7 @@ def _patch(path: str, body: Dict = None, session_id: str = "") -> Any:
 
 def _delete(path: str, session_id: str = "") -> Any:
     try:
-        r = httpx.delete(f"{_BASE}{path}", timeout=30)
+        r = httpx.delete(f"{_BASE}{path}", headers=_auth_headers(), timeout=30)
         r.raise_for_status()
         return _safe(r.json(), session_id)
     except Exception as e:
@@ -154,6 +202,34 @@ mcp = FastMCP(
         "For write/action tools, prefer calling request_approval first when HITL is enabled."
     ),
 )
+
+# The tools call this same server over HTTP. Run as plain functions they would block the event loop that has
+# to answer those calls, and every tool would time out. Run each one in a worker thread instead
+# (anyio copies context variables, so the caller's token travels with it).
+import functools
+import inspect
+
+import anyio
+
+_register_tool = mcp.tool
+
+
+def _tool(*dargs, **dkwargs):
+    def decorate(fn):
+        if not inspect.iscoroutinefunction(fn):
+            sync_fn = fn
+
+            @functools.wraps(sync_fn)
+            async def fn(*args, **kwargs):
+                return await anyio.to_thread.run_sync(functools.partial(sync_fn, *args, **kwargs))
+        return _register_tool(*dargs, **dkwargs)(fn)
+    if len(dargs) == 1 and callable(dargs[0]) and not dkwargs:     # used as @mcp.tool without ()
+        fn, dargs = dargs[0], ()
+        return decorate(fn)
+    return decorate
+
+
+mcp.tool = _tool
 
 
 # ════════════════════════════════════════════════════════════════════════════════

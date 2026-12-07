@@ -114,7 +114,9 @@ class TenantMiddleware(BaseHTTPMiddleware):
                 row = api_tokens.resolve(auth[7:].strip())
                 tenant_id = str(row.tenant_id) if row else _NO_TENANT
                 identified = True
-                if row and row.scope == "read" and request.method not in api_tokens.SAFE_METHODS:
+                # MCP always POSTs; a read-only token stays read-only because the tools forward it to the API.
+                if (row and row.scope == "read" and request.method not in api_tokens.SAFE_METHODS
+                        and not request.url.path.startswith("/mcp")):
                     from starlette.responses import JSONResponse
                     return JSONResponse({"detail": "This API token is read-only"}, status_code=403)
             elif auth.startswith("Bearer "):

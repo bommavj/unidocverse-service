@@ -205,12 +205,15 @@ The service exposes a full MCP server with 67 tools covering all document vertic
 ```json
 {
   "mcpServers": {
-    "unidocverse": { "url": "http://localhost:7979/mcp" }
+    "unidocverse": {
+      "url": "http://localhost:7979/mcp",
+      "headers": { "Authorization": "Bearer udv_your_token" }
+    }
   }
 }
 ```
 
-The service listens on port 7979; the MCP endpoint is Streamable HTTP at `/mcp` (legacy SSE at `/mcp/sse`).
+Create the token in Settings → API tokens (Read or Write). Tools forward it to the API, so each call runs as that user and a Read token cannot change data. The service listens on port 7979; the MCP endpoint is Streamable HTTP at `/mcp` (legacy SSE at `/mcp/sse`).
 
 ---
 

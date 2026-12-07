@@ -249,6 +249,8 @@ app.add_middleware(TenantMiddleware)
 # Every create / update / delete through the API is written to audit_log
 from app.core.audit_middleware import AuditMiddleware
 app.add_middleware(AuditMiddleware)
+from app.mcp_server.server import McpAuthMiddleware
+app.add_middleware(McpAuthMiddleware)   # forwards the MCP client's token to the tools
 
 # ── Global rate limit middleware (sliding window, in-process) ─────────────────
 import time as _time
