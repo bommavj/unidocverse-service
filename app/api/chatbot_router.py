@@ -23,7 +23,6 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db, SessionLocal
 from app.core.tenant import get_current_tenant_id, DEFAULT_TENANT_ID
-from app.api.auth_router import get_current_user
 
 logger = logging.getLogger(__name__)
 
@@ -87,10 +86,13 @@ async def chatbot_upload(token: str, file: UploadFile = File(...)):
         from concurrent.futures import ThreadPoolExecutor
         file_bytes = await file.read()
         loop = asyncio.get_running_loop()
+        # Keep the signed-in organisation: a bare executor thread falls back to the default one
+        import contextvars
+        ctx = contextvars.copy_context()
         try:
             result = await loop.run_in_executor(
                 ThreadPoolExecutor(max_workers=1),
-                ProcessingService.process_sync,
+                ctx.run, ProcessingService.process_sync,
                 file_bytes, file.filename, file.content_type,
             )
         except Exception as exc:
@@ -130,15 +132,3 @@ def _get_session_row(token: str, db: Session):
     db.execute(text("UPDATE chatbot_sessions SET last_active_at = NOW() WHERE token = :t"), {"t": token})
     db.commit()
     return row
-
-
-def get_session_doc_ids(token: str) -> list[str]:
-    """Used by research router to scope queries to this session's documents."""
-    db = SessionLocal()
-    try:
-        row = db.execute(text("""
-            SELECT doc_ids FROM chatbot_sessions WHERE token = :token
-        """), {"token": token}).fetchone()
-        return list(row.doc_ids or []) if row else []
-    finally:
-        db.close()

@@ -116,6 +116,9 @@ async def activation_status():
       { license_type: "trial", is_valid: false, days_remaining: 0 } → trial expired, show dialog
       { license_type: "full",  is_valid: true  }                   → full license active
     """
+    from app.core.hosted import is_hosted
+    if is_hosted():   # private cloud is covered by the hosting agreement: no trial clock, no device lock
+        return {"license_type": "full", "is_valid": True, "is_active": True, "message": "Private cloud"}
     try:
         activation = read_activation_file()
 

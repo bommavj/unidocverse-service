@@ -436,7 +436,7 @@ function setupUpload() {
         let url, res;
         if (sessionToken) {
           url = `${API}/api/chatbot/upload/${sessionToken}`;
-          res = await fetch(url, { method: 'POST', body: fd });
+          res = await fetch(url, { method: 'POST', body: fd, headers: { Authorization: `Bearer ${_jwtToken}` } });
         } else {
           url = `${API}/api/upload`;
           res = await fetch(url, { method: 'POST', body: fd });
@@ -519,8 +519,7 @@ async function sendQuestion() {
     const params = new URLSearchParams({ question: q });
     if (sessionDocIds.length) params.set('doc_ids', sessionDocIds.join(','));
     if (priorQA.length) params.set('prior_qa', JSON.stringify(priorQA));
-    if (sessionToken) params.set('session_token', sessionToken);
-    else if (_jwtToken) params.set('jwt', _jwtToken);
+    if (_jwtToken) params.set('jwt', _jwtToken);
 
     const es = new EventSource(`${API}/api/research/ask/stream?${params}`);
     let answer = '';

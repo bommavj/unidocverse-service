@@ -1,7 +1,7 @@
 /**
  * UniDocVerse Banking Chatbot Widget
  *
- * Drop this on any bank website:
+ * Drop this on an internal site. People must be signed in to UniDocVerse: answers come from its documents.
  *
  *   <script
  *     src="https://your-server.com/static/chatbot-widget.js"

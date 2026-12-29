@@ -137,6 +137,13 @@ async def lifespan(app: FastAPI):
         from app.core.database import init_db
         init_db()
 
+        from app.core.hosted import is_hosted, require_secrets, secure_seeded_admin
+        if is_hosted():
+            require_secrets()
+            from app.core.database import SessionLocal as _Session
+            with _Session() as _s:
+                secure_seeded_admin(_s)
+
         # Background jobs die with the process; don't leave documents stuck in
         # "processing" forever after a restart.
         with engine.begin() as conn:
@@ -256,10 +263,12 @@ app.add_middleware(McpAuthMiddleware)   # forwards the MCP client's token to the
 import time as _time
 from collections import defaultdict as _dd
 _ip_windows: dict = _dd(list)
-_RATE_LIMIT = 120           # requests per window
+_RATE_LIMIT = int(os.getenv("UDV_RATE_LIMIT", "120"))   # requests per window; an office shares one address
 _RATE_WINDOW = 60           # seconds
-_ASK_LIMIT   = 15           # tighter limit for LLM endpoints
+_ASK_LIMIT   = int(os.getenv("UDV_ASK_RATE_LIMIT", "15"))   # tighter limit for LLM endpoints
 _ASK_WINDOW  = 60
+_LOGIN_LIMIT  = 20          # password guesses
+_LOGIN_WINDOW = 60
 
 @app.middleware("http")
 async def rate_limit_middleware(request: Request, call_next):
@@ -268,7 +277,9 @@ async def rate_limit_middleware(request: Request, call_next):
     path = request.url.path
 
     # Choose limits
-    if "/ask" in path:
+    if path == "/api/auth/login":
+        limit, window = _LOGIN_LIMIT, _LOGIN_WINDOW
+    elif "/ask" in path:
         limit, window = _ASK_LIMIT, _ASK_WINDOW
     else:
         limit, window = _RATE_LIMIT, _RATE_WINDOW
@@ -295,7 +306,7 @@ _protected = {"dependencies": [Depends(_auth_required)]}
 from app.api.brief_router import router as brief_router
 app.include_router(brief_router, **_protected)    # names and policy numbers: signed-in only
 app.include_router(auth_router.router)           # public — has own auth logic
-app.include_router(chatbot_router)               # public — token-based auth per endpoint
+app.include_router(chatbot_router,               **_protected)   # answers come from the whole library: signed-in only
 app.include_router(documents.router,             **_protected)
 app.include_router(analytics.router,             **_protected)
 app.include_router(search.router,                **_protected)
@@ -349,7 +360,7 @@ app.include_router(guardrails_router,            **_protected)
 app.include_router(immigration_router,           **_protected)
 app.include_router(qa_history_router,            **_protected)
 app.include_router(tts_router,                   **_protected)
-app.include_router(research_router)              # per-endpoint auth (JWT or session token for SSE)
+app.include_router(research_router)              # per-endpoint auth (JWT)
 app.include_router(workflow_router,              **_protected)
 app.include_router(domain_workflow_router,       **_protected)
 app.include_router(approvals_router,             **_protected)

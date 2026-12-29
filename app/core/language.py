@@ -1,6 +1,5 @@
 # app/core/language.py
 import logging
-import os
 from typing import Optional
 from fastapi import Request
 from jose import JWTError, jwt
@@ -8,10 +7,6 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 logger = logging.getLogger(__name__)
-
-# Replicate settings/secret properties from auth_router
-JWT_SECRET = os.getenv("JWT_SECRET", "default_secret")
-JWT_ALGORITHM = "HS256"
 
 def get_request_language(request: Request, db: Session) -> str:
     """
@@ -32,16 +27,8 @@ def get_request_language(request: Request, db: Session) -> str:
     if auth_header and auth_header.startswith("Bearer "):
         token = auth_header.split(" ")[1]
         try:
-            # Decode token using local secret (read from auth_router if importable, else default)
-            from app.api.auth_router import JWT_SECRET as ROUTER_SECRET, JWT_ALGORITHM as ROUTER_ALGO
-            secret = ROUTER_SECRET
-            algo = ROUTER_ALGO
-        except ImportError:
-            secret = JWT_SECRET
-            algo = JWT_ALGORITHM
-
-        try:
-            payload = jwt.decode(token, secret, algorithms=[algo])
+            from app.api.auth_router import JWT_SECRET, JWT_ALGORITHM   # imported here: auth_router loads later
+            payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
             if payload and "sub" in payload:
                 user_id = str(payload["sub"])
                 user = db.execute(text("""

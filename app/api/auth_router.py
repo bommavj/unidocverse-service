@@ -98,7 +98,12 @@ def _payload_for(token: str) -> Optional[dict]:
     return _decode_token(token)
 
 
+# With a password change pending, these are the only calls that work
+_PENDING_PASSWORD_PATHS = {"/api/auth/change-password", "/api/auth/me", "/api/auth/logout"}
+
+
 def get_current_user(
+    request: Request,
     credentials: Optional[HTTPAuthorizationCredentials] = Depends(security),
     db: Session = Depends(get_db)
 ) -> dict:
@@ -108,11 +113,13 @@ def get_current_user(
     if not payload:
         raise HTTPException(status_code=401, detail="Invalid or expired token")
     user = db.execute(text("""
-        SELECT id, username, full_name, role, is_active, avatar_color, language, tenant_id
+        SELECT id, username, full_name, role, is_active, avatar_color, language, tenant_id, must_change_password
         FROM users WHERE id = :uid AND is_active = TRUE
     """), {"uid": str(payload["sub"])}).fetchone()
     if not user:
         raise HTTPException(status_code=401, detail="User not found")
+    if user.must_change_password and request.url.path not in _PENDING_PASSWORD_PATHS:
+        raise HTTPException(status_code=403, detail="Choose a new password first")
     return {
         "id":           user.id,
         "username":     user.username,
@@ -124,13 +131,12 @@ def get_current_user(
         "via_api_token": payload.get("api_token"),
     }
 
-def get_current_user_or_session(
+def get_current_user_or_query(
     credentials: Optional[HTTPAuthorizationCredentials] = Depends(security),
-    session_token: Optional[str] = Query(None),
     jwt: Optional[str] = Query(None),
     db: Session = Depends(get_db)
 ) -> dict:
-    """Accepts JWT bearer token OR jwt query param OR a valid chatbot session token (for EventSource clients)."""
+    """Signed-in user from the bearer token, or from ?jwt= because EventSource can't send headers."""
     # Try Bearer header first
     token_str = credentials.credentials if credentials else None
     # Fall back to ?jwt= query param (EventSource can't send headers)
@@ -141,17 +147,10 @@ def get_current_user_or_session(
         if payload:
             user = db.execute(text("""
                 SELECT id, username, full_name, role, is_active
-                FROM users WHERE id = :uid AND is_active = TRUE
+                FROM users WHERE id = :uid AND is_active = TRUE AND NOT must_change_password
             """), {"uid": str(payload["sub"])}).fetchone()
             if user:
                 return {"id": user.id, "username": user.username, "role": user.role}
-    if session_token:
-        row = db.execute(text("""
-            SELECT token FROM chatbot_sessions
-            WHERE token = :t AND expires_at > now()
-        """), {"t": session_token}).fetchone()
-        if row:
-            return {"id": None, "username": "chatbot_session", "role": "user"}
     raise HTTPException(status_code=401, detail="Not authenticated")
 
 def require_admin(current_user: dict = Depends(get_current_user)) -> dict:
@@ -221,7 +220,8 @@ def login(req: LoginRequest, request: Request, db: Session = Depends(get_db)):
     #     }
     # }
     user = db.execute(text("""
-        SELECT id, username, full_name, password_hash, role, is_active, avatar_color, language, tenant_id
+        SELECT id, username, full_name, password_hash, role, is_active, avatar_color, language, tenant_id,
+               must_change_password
         FROM users WHERE username = :username
     """), {"username": req.username.lower().strip()}).fetchone()
 
@@ -248,6 +248,7 @@ def login(req: LoginRequest, request: Request, db: Session = Depends(get_db)):
         "access_token":  _create_token(user.id, user.username, user.role, ACCESS_EXPIRE, user.tenant_id),
         "refresh_token": _create_token(user.id, user.username, user.role, REFRESH_EXPIRE, user.tenant_id),
         "token_type":    "bearer",
+        "must_change_password": user.must_change_password,
         "user": {
             "id":           user.id,
             "username":     user.username,
@@ -313,8 +314,10 @@ def change_password(
         raise HTTPException(status_code=400, detail="Current password is incorrect")
     if len(req.new_password) < 8:
         raise HTTPException(status_code=400, detail="Password must be at least 8 characters")
+    if req.new_password == req.current_password:
+        raise HTTPException(status_code=400, detail="Choose a password different from the current one")
     db.execute(text("""
-        UPDATE users SET password_hash = :hash, updated_at = NOW() WHERE id = :id
+        UPDATE users SET password_hash = :hash, must_change_password = FALSE, updated_at = NOW() WHERE id = :id
     """), {"hash": _hash_password(req.new_password), "id": current_user["id"]})
     db.commit()
     return {"success": True, "message": "Password changed successfully"}
