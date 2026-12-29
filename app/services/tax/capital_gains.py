@@ -49,6 +49,27 @@ def _row(values: List[float]) -> Optional[Dict[str, float]]:
     return {"proceeds": d, "basis": e, "adjustment": g, "gain": h}
 
 
+# Ingestion puts a "FORM FIELDS" summary of the page above the page's own text, so every total is there twice.
+_SUMMARY = re.compile(r"^FORM FIELDS \([^\n]*\n(?:[^\n]*\S[^\n]*(?:\n|\Z))*", re.M)
+
+
+def _once(text: str, parse_page) -> Dict[str, Dict]:
+    """Totals per box over all pages: from each page's own text, or its summary for a box the text doesn't show."""
+    out: Dict[str, Dict] = {}
+    for page in re.split(r"^--- Page \d+ ---$", text, flags=re.M):
+        got = parse_page(_SUMMARY.sub("", page))
+        for m in _SUMMARY.finditer(page):
+            for box, t in parse_page(m.group(0)).items():
+                got.setdefault(box, t)
+        for box, t in got.items():
+            if box not in out:
+                out[box] = dict(t)
+                continue
+            for k, v in t.items():
+                out[box][k] = (out[box][k] and v) if isinstance(v, bool) else out[box][k] + v
+    return out
+
+
 # ── 1099-B ───────────────────────────────────────────────────────────────────
 
 _HEADER = re.compile(r"^.*\b(short|long)[- ]?term\b.*$", re.I | re.M)
@@ -73,6 +94,12 @@ def _labeled(section: str, label: str) -> Optional[float]:
 
 def parse_1099b(text: str) -> Dict[str, Dict[str, float]]:
     """Totals per 8949 box from a 1099-B (composite summary or single-sale form)."""
+    if not _SUMMARY.search(text):
+        return _parse_1099b(text)
+    return _once(text, _parse_1099b)
+
+
+def _parse_1099b(text: str) -> Dict[str, Dict[str, float]]:
     heads = [(m.start(), _box_of(m.group(0))) for m in _HEADER.finditer(text)]
     heads = [(pos, box) for pos, box in heads if box]
     sections = []
@@ -104,6 +131,12 @@ _CHECKED = re.compile(r"[\[(]\s*[xX☒✓■]\s*[\])]\s*\(?([A-F])\)", re.I)
 
 
 def parse_8949(text: str) -> Dict[str, Dict[str, float]]:
+    if not _SUMMARY.search(text):
+        return _parse_8949(text)
+    return _once(text, _parse_8949)
+
+
+def _parse_8949(text: str) -> Dict[str, Dict[str, float]]:
     marks = [(m.start(), m.group(1).upper()) for m in _CHECKED.finditer(text)]
     out: Dict[str, Dict[str, float]] = {}
     for i, (pos, box) in enumerate(marks):

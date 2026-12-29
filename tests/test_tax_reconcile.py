@@ -39,7 +39,7 @@ def test_classify_headers(data):
     expect = {"W-2 2025 Acme Robotics.pdf": "w2", "1099-INT 2025 Golden Bank.pdf": "form_1099_int",
               "1099-DIV 2025 Vanguard.pdf": "form_1099_div", "1099-R 2025 Fidelity.pdf": "form_1099_r",
               "1099-NEC 2025 Jordan Rivera.pdf": "form_1099_nec", "K-1 2025 Riverside Partners.pdf": "schedule_k1",
-              "Form 1040 2025 Jordan Rivera.pdf": "form_1040", "Schedule C 2025 Jordan Rivera.pdf": "form_1040",
+              "Form 1040 2025 Jordan Rivera.pdf": "form_1040", "Schedule C 2025 Jordan Rivera.pdf": "schedule_c",
               "W-9 Apex Legal Services LLP.pdf": "w9"}
     for name, t in expect.items():
         assert classify_form(_text(name)) == t, name
